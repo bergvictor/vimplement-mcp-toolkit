@@ -1,0 +1,41 @@
+{
+  "name": "Bulk AI Search (GEO) & llms.txt Agency Client Audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vimplement~ai-search-geo-llms-txt-readiness-auditor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"domains\": [\"https://stripe.com\", \"https://shopify.com\", \"https://anthropic.com\"],\n  \"concurrency\": 8\n}"
+      },
+      "id": "geo-audit",
+      "name": "Audit AI Search (GEO) Readiness ($5/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.filter(i => (i.json.aiReadinessScore || 0) < 85);"
+      },
+      "id": "filter-needs-fixes",
+      "name": "Filter Prospects Scoring < 85",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Audit AI Search (GEO) Readiness ($5/1k)", "type": "main", "index": 0 }]] },
+    "Audit AI Search (GEO) Readiness ($5/1k)": { "main": [[{ "node": "Filter Prospects Scoring < 85", "type": "main", "index": 0 }]] }
+  }
+}

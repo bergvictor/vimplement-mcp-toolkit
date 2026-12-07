@@ -1,0 +1,53 @@
+# vimplement MCP & n8n Zero-Proxy Data Toolkit
+
+Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) tools** built for **n8n**, **Make**, **Clay**, **Claude Desktop**, **Cursor**, and autonomous AI agents.
+
+No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
+
+## All 8 Hosted Actors (Pay-Per-Event via Apify / MCP)
+
+| Actor | What It Does | Speed | Pricing (PPE) | Apify Store |
+|---|---|---:|---:|---|
+| **Website Contact, Ad Pixel & Tech Enricher** | Prioritized emails, phones, WhatsApp, booking links, pricing URL, 21+ ad pixels & tech stack | ~1.8s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/website-contact-pixel-tech-enricher) |
+| **B2B Email MX, SPF, DMARC & Provider Verifier** | Live DNS-over-HTTPS MX/SPF/DMARC, typos, disposables, Nordic/EU role accounts & Google/M365/Proofpoint/Mimecast detection | ~0.8s | `$3 / 1k` | [Open Actor](https://apify.com/vimplement/b2b-email-mx-smtp-deliverability-verifier) |
+| **AI Search (GEO) & `llms.txt` Readiness Auditor** | Audits `robots.txt` for 10 AI bots (`GPTBot`, `ClaudeBot`, `PerplexityBot`), `/llms.txt`, `sitemap.xml`, Schema.org & 0–100 GEO score | ~1.5s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/ai-search-geo-llms-txt-readiness-auditor) |
+| **Website & Docs to LLM Markdown RAG Crawler** | Zero-browser `llms.txt` + `sitemap.xml` + BFS crawler outputting YAML Markdown & token-budgeted RAG chunks | ~2.1s | `$2 / 1k` | [Open Actor](https://apify.com/vimplement/website-to-llm-markdown-rag-crawler) |
+| **Shopify Store Product, Price & Stock Scraper** | Storefront JSON catalog, live pricing, compare-at discount %, SKUs, variant availability & on-sale filter | ~2.5s | `$1 / 1k` | [Open Actor](https://apify.com/vimplement/shopify-store-product-catalog-monitor) |
+| **Norway Brreg B2B Company & CEO Registry** | Official `data.brreg.no` companies (SN2025 NACE, Oslo/municipality, new startups) + CEO (`Daglig leder`) & Board Chair from `/roller` | ~3.0s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/norway-brreg-company-lead-registry-scraper) |
+| **PDF & Document to Markdown** | PDFs, scanned OCR pages, DOCX, PPTX, XLSX & HTML to clean Markdown tables & RAG chunks | ~4.6s | `$4 / 1k` | [Open Actor](https://apify.com/vimplement/document-to-markdown) |
+| **Career Site Job Scraper** | Direct official ATS APIs across 16 platforms (Workday, Greenhouse, Lever, Ashby, Teamtailor, Jobylon & more) | ~5.0s | `$2 / 1k` | [Open Actor](https://apify.com/vimplement/career-site-jobs) |
+
+---
+
+## 10-Second MCP Setup (Claude Desktop / Cursor / Windsurf)
+
+Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into your MCP client config and set `APIFY_TOKEN`:
+
+```json
+{
+  "mcpServers": {
+    "vimplement-data-tools": {
+      "url": "https://mcp.apify.com/?actors=vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper"
+    }
+  }
+}
+```
+
+---
+
+## Importable n8n Workflow Templates (`n8n_workflows/`)
+
+Import any JSON file directly in n8n (**Workflows → Import from File**) and replace `YOUR_APIFY_TOKEN`:
+
+1. [`01_nordic_b2b_brreg_enrich_verify.json`](./n8n_workflows/01_nordic_b2b_brreg_enrich_verify.json) — Pulls Oslo software `AS` companies + CEOs from Brreg → enriches websites → verifies every email via DoH MX/SPF/DMARC (~`$0.20` per 20-company batch, verified in <10s).
+2. [`02_shopify_price_drop_monitor.json`](./n8n_workflows/02_shopify_price_drop_monitor.json) — Daily schedule monitoring competing Shopify DTC stores for in-stock discounted items (`onSaleOnly: true`).
+3. [`03_docs_llms_txt_rag_ingest.json`](./n8n_workflows/03_docs_llms_txt_rag_ingest.json) — Crawls any technical docs site via `/llms.txt` & `/sitemap.xml` into 500-token RAG chunks ready for Pinecone, Qdrant, or Supabase pgvector.
+4. [`04_ai_search_geo_client_audit.json`](./n8n_workflows/04_ai_search_geo_client_audit.json) — Bulk AI Search (GEO) audit checking `GPTBot`/`ClaudeBot`/`PerplexityBot`, `/llms.txt`, and Schema.org across prospect domains.
+
+## Individual Open-Source Repositories
+- https://github.com/bergvictor/apify-website-contact-pixel-tech-enricher
+- https://github.com/bergvictor/apify-b2b-email-mx-smtp-deliverability-verifier
+- https://github.com/bergvictor/apify-ai-search-geo-llms-txt-readiness-auditor
+- https://github.com/bergvictor/apify-website-to-llm-markdown-rag-crawler
+- https://github.com/bergvictor/apify-shopify-store-product-catalog-monitor
+- https://github.com/bergvictor/apify-norway-brreg-company-lead-registry-scraper

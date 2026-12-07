@@ -1,0 +1,41 @@
+{
+  "name": "Daily Shopify Competitor Price & Discount Drop Monitor",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "days", "daysInterval": 1 }] } },
+      "id": "daily-trigger",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vimplement~shopify-store-product-catalog-monitor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"storeUrls\": [\"https://www.allbirds.com\", \"https://www.tentree.com\"],\n  \"maxProductsPerStore\": 50,\n  \"inStockOnly\": true,\n  \"onSaleOnly\": true\n}"
+      },
+      "id": "shopify-scrape",
+      "name": "Scrape On-Sale Shopify Products ($1/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.filter(i => (i.json.discountPct || 0) >= 15);"
+      },
+      "id": "filter-discounts",
+      "name": "Filter >= 15% Discounts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": { "main": [[{ "node": "Scrape On-Sale Shopify Products ($1/1k)", "type": "main", "index": 0 }]] },
+    "Scrape On-Sale Shopify Products ($1/1k)": { "main": [[{ "node": "Filter >= 15% Discounts", "type": "main", "index": 0 }]] }
+  }
+}

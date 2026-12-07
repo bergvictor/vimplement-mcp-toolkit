@@ -1,0 +1,41 @@
+{
+  "name": "Zero-Browser Technical Docs to 500-Token RAG Chunks (llms.txt)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vimplement~website-to-llm-markdown-rag-crawler/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"startUrls\": [\"https://modelcontextprotocol.io/introduction\"],\n  \"crawlMode\": \"auto\",\n  \"maxPages\": 25,\n  \"includeFrontmatter\": true,\n  \"chunkMaxTokens\": 500\n}"
+      },
+      "id": "rag-crawl",
+      "name": "Crawl Docs via llms.txt ($2/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const out = [];\nfor (const item of items) {\n  for (const ch of (item.json.chunks || [])) {\n    out.push({ json: { url: item.json.url, title: item.json.title, ...ch } });\n  }\n}\nreturn out;"
+      },
+      "id": "explode-chunks",
+      "name": "Explode Heading-Aware RAG Chunks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Crawl Docs via llms.txt ($2/1k)", "type": "main", "index": 0 }]] },
+    "Crawl Docs via llms.txt ($2/1k)": { "main": [[{ "node": "Explode Heading-Aware RAG Chunks", "type": "main", "index": 0 }]] }
+  }
+}
