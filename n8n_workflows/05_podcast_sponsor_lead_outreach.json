@@ -1,0 +1,56 @@
+{
+  "name": "Active Podcast Host Email Discovery & Verification Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vimplement~podcast-rss-host-email-episode-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchTerms\": [\"b2b saas\", \"artificial intelligence\"],\n  \"country\": \"US\",\n  \"maxResultsPerTerm\": 20,\n  \"episodesPerPodcast\": 2,\n  \"onlyWithEmail\": true,\n  \"onlyActiveDays\": 60\n}"
+      },
+      "id": "podcast-leads",
+      "name": "Scrape Active Podcast Host Emails ($5/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const emails = [...new Set(items.map(i => i.json.hostEmail).filter(Boolean))];\nreturn [{ json: { emails, podcasts: items.map(i => i.json) } }];"
+      },
+      "id": "collect-emails",
+      "name": "Deduplicate Host Emails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vimplement~b2b-email-mx-smtp-deliverability-verifier/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ emails: $json.emails }) }}"
+      },
+      "id": "verify-emails",
+      "name": "Verify Host Emails MX/SPF/DMARC ($3/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Scrape Active Podcast Host Emails ($5/1k)", "type": "main", "index": 0 }]] },
+    "Scrape Active Podcast Host Emails ($5/1k)": { "main": [[{ "node": "Deduplicate Host Emails", "type": "main", "index": 0 }]] },
+    "Deduplicate Host Emails": { "main": [[{ "node": "Verify Host Emails MX/SPF/DMARC ($3/1k)", "type": "main", "index": 0 }]] }
+  }
+}
