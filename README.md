@@ -4,10 +4,13 @@ Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) too
 
 No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
-## All 9 Hosted Actors (Pay-Per-Event via Apify / MCP)
+## All 10 Hosted Actors (Pay-Per-Event via Apify / MCP)
+
+Try 5 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
 
 | Actor | What It Does | Speed | Pricing (PPE) | Apify Store |
 |---|---|---:|---:|---|
+| **Kalshi & Polymarket Prediction Markets API** | Unified live YES/NO implied odds, spreads, 24h volume & liquidity across Kalshi and Polymarket | ~2.0s | `$4 / 1k` | [Open Actor](https://apify.com/vimplement/kalshi-polymarket-prediction-markets-api) |
 | **Podcast Host Email, RSS Feed & Episode Scraper** | Zero-proxy Apple Podcasts & RSS XML parser for `<itunes:email>`, active status (`<=60d`), hosting platform, sponsor signals, MP3 audio & `<podcast:transcript>` | ~2.5s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/podcast-rss-host-email-episode-scraper) |
 | **Website Contact, Ad Pixel & Tech Enricher** | Prioritized emails, phones, WhatsApp, booking links, pricing URL, 21+ ad pixels & tech stack | ~1.8s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/website-contact-pixel-tech-enricher) |
 | **B2B Email MX, SPF, DMARC & Provider Verifier** | Live DNS-over-HTTPS MX/SPF/DMARC, typos, disposables, Nordic/EU role accounts & Google/M365/Proofpoint/Mimecast detection | ~0.8s | `$3 / 1k` | [Open Actor](https://apify.com/vimplement/b2b-email-mx-smtp-deliverability-verifier) |
@@ -16,7 +19,7 @@ No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages ar
 | **Shopify Store Product, Price & Stock Scraper** | Storefront JSON catalog, live pricing, compare-at discount %, SKUs, variant availability & on-sale filter | ~2.5s | `$1 / 1k` | [Open Actor](https://apify.com/vimplement/shopify-store-product-catalog-monitor) |
 | **Norway Brreg B2B Company & CEO Registry** | Official `data.brreg.no` companies (SN2025 NACE, Oslo/municipality, new startups) + CEO (`Daglig leder`) & Board Chair from `/roller` | ~3.0s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/norway-brreg-company-lead-registry-scraper) |
 | **PDF & Document to Markdown** | PDFs, scanned OCR pages, DOCX, PPTX, XLSX & HTML to clean Markdown tables & RAG chunks | ~4.6s | `$4 / 1k` | [Open Actor](https://apify.com/vimplement/document-to-markdown) |
-| **Career Site Job Scraper** | Direct official ATS APIs across 16 platforms (Workday, Greenhouse, Lever, Ashby, Teamtailor, Jobylon & more) | ~5.0s | `$2 / 1k` | [Open Actor](https://apify.com/vimplement/career-site-jobs) |
+| **Career Site & ATS Jobs Scraper API** | Direct official ATS APIs across 19 platforms (Workday, Greenhouse, Lever, Ashby, Teamtailor, Jobylon & more) | ~4.0s | `$2 / 1k` | [Open Actor](https://apify.com/vimplement/career-site-jobs) |
 
 ---
 
@@ -28,7 +31,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 {
   "mcpServers": {
     "vimplement-data-tools": {
-      "url": "https://mcp.apify.com/?actors=vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
+      "url": "https://mcp.apify.com/?actors=vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
     }
   }
 }
@@ -45,8 +48,12 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 3. [`03_docs_llms_txt_rag_ingest.json`](./n8n_workflows/03_docs_llms_txt_rag_ingest.json) — Crawls any technical docs site via `/llms.txt` & `/sitemap.xml` into 500-token RAG chunks ready for Pinecone, Qdrant, or Supabase pgvector.
 4. [`04_ai_search_geo_client_audit.json`](./n8n_workflows/04_ai_search_geo_client_audit.json) — Bulk AI Search (GEO) audit checking `GPTBot`/`ClaudeBot`/`PerplexityBot`, `/llms.txt`, and Schema.org across prospect domains.
 5. [`05_podcast_sponsor_lead_outreach.json`](./n8n_workflows/05_podcast_sponsor_lead_outreach.json) — Discovers active podcasts with `<itunes:email>` host contacts → filters active shows → verifies every host email via live MX/SPF/DMARC before PR/sponsor outreach.
+6. [`06_pdf_document_to_rag_chunks.json`](./n8n_workflows/06_pdf_document_to_rag_chunks.json) — Converts PDFs, scanned OCR pages, DOCX/PPTX/XLSX into 500-token RAG chunks ready for vector stores.
+7. [`07_career_site_ats_job_monitor.json`](./n8n_workflows/07_career_site_ats_job_monitor.json) — Daily hiring-signal monitor across 19 ATS platforms with `onlyNewJobs: true`.
+8. [`08_prediction_market_odds_alerts.json`](./n8n_workflows/08_prediction_market_odds_alerts.json) — Polls live Kalshi & Polymarket odds every 4 hours, filtering contested high-volume markets (15%–85% YES).
 
 ## Individual Open-Source Repositories
+- https://github.com/bergvictor/apify-kalshi-polymarket-prediction-markets-api
 - https://github.com/bergvictor/apify-podcast-rss-host-email-episode-scraper
 - https://github.com/bergvictor/apify-website-contact-pixel-tech-enricher
 - https://github.com/bergvictor/apify-b2b-email-mx-smtp-deliverability-verifier
