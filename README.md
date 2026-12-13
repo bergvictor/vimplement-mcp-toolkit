@@ -4,12 +4,13 @@ Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) too
 
 No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
-## All 13 Hosted Actors (Pay-Per-Event via Apify / MCP)
+## All 14 Hosted Actors (Pay-Per-Event via Apify / MCP)
 
-Try 9 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
+Try 10 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
 
 | Actor | What It Does | Speed | Pricing (PPE) | Apify Store |
 |---|---|---:|---:|---|
+| **OpenFDA Medical Devices (510k) & Recalls API** | Official U.S. FDA openFDA 510(k) device clearances (with regulatory contact & panel) plus Class I/II/III device, drug & food recall enforcement reports (`datasets`, `query`, `classification`, `status`, `state`, `onlyNew` daily alerts — zero proxies, zero API key) | ~1.5s | `$4 / 1k` | [Open Actor](https://apify.com/vimplement/openfda-medical-devices-recalls-api) |
 | **ClinicalTrials.gov Recruiting Studies & Contacts API** | Official ClinicalTrials.gov v2 recruiting trials, phases, enrollment, industry sponsors, site counts & direct PI/coordinator emails & phones (`industrySponsorsOnly`, `requireContactEmail`, `onlyNew` daily alerts — zero proxies, zero API key) | ~2.0s | `$4 / 1k` | [Open Actor](https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api) |
 | **SEC Form D Startup Funding & Executives Leads API** | Live official SEC EDGAR Form D private rounds, amount raised, offering size, Rule 506(b)/506(c), executives, signer title & issuer phone (`excludePooledFunds`, `onlyNew` daily alerts — 10x cheaper than `$80/1k` incumbents) | ~2.5s | `$8 / 1k` | [Open Actor](https://apify.com/vimplement/sec-form-d-startup-funding-leads-api) |
 | **SAM.gov US Federal Contracts & Contracting Officers API** | Official active US federal solicitations, NAICS & set-aside filters, response deadlines & contracting officer name, email & phone (`onlyNew` daily alerts) | ~2.5s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/sam-gov-federal-contracts-api) |
@@ -34,7 +35,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 {
   "mcpServers": {
     "vimplement-data-tools": {
-      "url": "https://mcp.apify.com/?actors=vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
+      "url": "https://mcp.apify.com/?actors=vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
     }
   }
 }
@@ -42,7 +43,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 
 ---
 
-## 11 Importable n8n Workflow Templates (`n8n_workflows/`)
+## 12 Importable n8n Workflow Templates (`n8n_workflows/`)
 
 Import any JSON file directly in n8n (**Workflows → Import from File**) and replace `YOUR_APIFY_TOKEN`:
 
@@ -57,6 +58,7 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 9. [`09_sam_gov_federal_contracts_alerts.json`](./n8n_workflows/09_sam_gov_federal_contracts_alerts.json) — Daily SAM.gov US federal bid monitor (`onlyNew: true`) extracting contracting officer name, email & phone with ready-to-enable Slack Webhook and Google Sheets outputs.
 10. [`10_sec_form_d_startup_funding_alerts.json`](./n8n_workflows/10_sec_form_d_startup_funding_alerts.json) — Daily SEC EDGAR Form D private startup funding alert (`onlyNew: true`, `excludePooledFunds: true`, `minAmountSoldUsd: 500000`) extracting amount raised, executives, signer title & issuer phone with ready-to-enable Slack Webhook and Google Sheets outputs.
 11. [`11_clinical_trials_biotech_alerts.json`](./n8n_workflows/11_clinical_trials_biotech_alerts.json) — Daily ClinicalTrials.gov recruiting biotech & pharma trial monitor (`onlyNew: true`, `industrySponsorsOnly: true`, `requireContactEmail: true`) extracting NCT ID, phase, enrollment, site count, PI name & direct researcher/coordinator email & phone with ready-to-enable Slack Webhook and Google Sheets outputs.
+12. [`12_openfda_recalls_510k_alerts.json`](./n8n_workflows/12_openfda_recalls_510k_alerts.json) — Daily openFDA 510(k) medical device clearance & Class I/II/III device/drug recall monitor (`onlyNew: true`, `datasets: ["510k", "device_recalls", "drug_recalls"]`) extracting K-numbers, regulatory contacts, recalling firms, recall reasons & direct FDA links with ready-to-enable Slack Webhook and Google Sheets outputs.
 
 ## Individual Open-Source Repositories
 - https://github.com/bergvictor/apify-kalshi-polymarket-prediction-markets-api
