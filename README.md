@@ -4,12 +4,13 @@ Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) too
 
 No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
-## All 15 Hosted Actors (Pay-Per-Event via Apify / MCP)
+## All 16 Hosted Actors (Pay-Per-Event via Apify / MCP)
 
-Try 11 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
+Try 12 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
 
 | Actor | What It Does | Speed | Pricing (PPE) | Apify Store |
 |---|---|---:|---:|---|
+| **USASpending.gov Federal Contract Awards & Primes API** | Official U.S. Treasury USASpending.gov federal contract awards, grants & IDVs by keyword, NAICS code, prime contractor, agency & minimum $ value with exact award amounts, start/end recompete dates & direct award links (`awardCategory`, `keywords`, `naicsCodes`, `recipientName`, `agency`, `minAwardAmountUsd`, `daysBack`, `onlyNew` daily alerts — zero proxies, zero API key) | ~1.8s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/usaspending-federal-contract-awards-api) |
 | **EU & Norway TED Public Procurement Tenders API** | Official EU & EEA TED v3 active public tenders across Norway, the Nordics & all EU countries by country, CPV code, keyword & notice type with buyer names, emails, deadlines & estimated values (`countries`, `cpvCodes`, `query`, `noticeTypes`, `daysBack`, `activeOnly`, `onlyNew` daily alerts — zero proxies, zero API key) | ~1.8s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/eu-ted-public-procurement-tenders-api) |
 | **OpenFDA Medical Devices (510k) & Recalls API** | Official U.S. FDA openFDA 510(k) device clearances (with regulatory contact & panel) plus Class I/II/III device, drug & food recall enforcement reports (`datasets`, `query`, `classification`, `status`, `state`, `onlyNew` daily alerts — zero proxies, zero API key) | ~1.5s | `$4 / 1k` | [Open Actor](https://apify.com/vimplement/openfda-medical-devices-recalls-api) |
 | **ClinicalTrials.gov Recruiting Studies & Contacts API** | Official ClinicalTrials.gov v2 recruiting trials, phases, enrollment, industry sponsors, site counts & direct PI/coordinator emails & phones (`industrySponsorsOnly`, `requireContactEmail`, `onlyNew` daily alerts — zero proxies, zero API key) | ~2.0s | `$4 / 1k` | [Open Actor](https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api) |
@@ -36,7 +37,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 {
   "mcpServers": {
     "vimplement-data-tools": {
-      "url": "https://mcp.apify.com/?actors=vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
+      "url": "https://mcp.apify.com/?actors=vimplement/usaspending-federal-contract-awards-api,vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
     }
   }
 }
@@ -44,7 +45,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 
 ---
 
-## 13 Importable n8n Workflow Templates (`n8n_workflows/`)
+## 14 Importable n8n Workflow Templates (`n8n_workflows/`)
 
 Import any JSON file directly in n8n (**Workflows → Import from File**) and replace `YOUR_APIFY_TOKEN`:
 
@@ -61,8 +62,10 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 11. [`11_clinical_trials_biotech_alerts.json`](./n8n_workflows/11_clinical_trials_biotech_alerts.json) — Daily ClinicalTrials.gov recruiting biotech & pharma trial monitor (`onlyNew: true`, `industrySponsorsOnly: true`, `requireContactEmail: true`) extracting NCT ID, phase, enrollment, site count, PI name & direct researcher/coordinator email & phone with ready-to-enable Slack Webhook and Google Sheets outputs.
 12. [`12_openfda_recalls_510k_alerts.json`](./n8n_workflows/12_openfda_recalls_510k_alerts.json) — Daily openFDA 510(k) medical device clearance & Class I/II/III device/drug recall monitor (`onlyNew: true`, `datasets: ["510k", "device_recalls", "drug_recalls"]`) extracting K-numbers, regulatory contacts, recalling firms, recall reasons & direct FDA links with ready-to-enable Slack Webhook and Google Sheets outputs.
 13. [`13_eu_ted_public_tenders_alerts.json`](./n8n_workflows/13_eu_ted_public_tenders_alerts.json) — Daily EU & Norway TED v3 public procurement tender monitor (`onlyNew: true`, `countries: ["NOR", "SWE", "DNK"]`, `cpvCodes: ["72000000"]`) extracting publication number, title, buyer name, country, deadline, estimated value, CPV codes & buyer email with ready-to-enable Slack Webhook and Google Sheets outputs.
+14. [`14_usaspending_recompete_alerts.json`](./n8n_workflows/14_usaspending_recompete_alerts.json) — Daily USASpending.gov federal contract awards & recompete alert (`onlyNew: true`, `naicsCodes: ["541511"]`, `minAwardAmountUsd: 1000000`) extracting prime contractor, exact `$` award amount, agency, start → end recompete date, description & direct USASpending link with ready-to-enable Slack Webhook and Google Sheets outputs.
 
 ## Individual Open-Source Repositories
+- https://github.com/bergvictor/apify-usaspending-federal-contract-awards-api
 - https://github.com/bergvictor/apify-eu-ted-public-procurement-tenders-api
 - https://github.com/bergvictor/apify-openfda-medical-devices-recalls-api
 - https://github.com/bergvictor/apify-clinicaltrials-gov-studies-contacts-api
