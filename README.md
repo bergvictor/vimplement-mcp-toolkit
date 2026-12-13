@@ -4,12 +4,13 @@ Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) too
 
 No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
-## All 16 Hosted Actors (Pay-Per-Event via Apify / MCP)
+## All 17 Hosted Actors (Pay-Per-Event via Apify / MCP)
 
-Try 12 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
+Try 13 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
 
 | Actor | What It Does | Speed | Pricing (PPE) | Apify Store |
 |---|---|---:|---:|---|
+| **SEC Form 4 Insider Trading API** | Official SEC EDGAR Form 4 XML parser for C-Suite CEO/CFO & director open-market buys (`P`), sells (`S`), share counts, execution prices, total USD whale values & post-trade holdings (`tickers`, `transactionCodes`, `officersOnly`, `minTotalValueUsd`, `daysBack`, `onlyNew` daily alerts — zero proxies, zero API key, vs `$49-$299/mo` incumbents) | ~2.0s | `$6 / 1k` | [Open Actor](https://apify.com/vimplement/sec-form-4-insider-trading-api) |
 | **USASpending.gov Federal Contract Awards & Primes API** | Official U.S. Treasury USASpending.gov federal contract awards, grants & IDVs by keyword, NAICS code, prime contractor, agency & minimum $ value with exact award amounts, start/end recompete dates & direct award links (`awardCategory`, `keywords`, `naicsCodes`, `recipientName`, `agency`, `minAwardAmountUsd`, `daysBack`, `onlyNew` daily alerts — zero proxies, zero API key) | ~1.8s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/usaspending-federal-contract-awards-api) |
 | **EU & Norway TED Public Procurement Tenders API** | Official EU & EEA TED v3 active public tenders across Norway, the Nordics & all EU countries by country, CPV code, keyword & notice type with buyer names, emails, deadlines & estimated values (`countries`, `cpvCodes`, `query`, `noticeTypes`, `daysBack`, `activeOnly`, `onlyNew` daily alerts — zero proxies, zero API key) | ~1.8s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/eu-ted-public-procurement-tenders-api) |
 | **OpenFDA Medical Devices (510k) & Recalls API** | Official U.S. FDA openFDA 510(k) device clearances (with regulatory contact & panel) plus Class I/II/III device, drug & food recall enforcement reports (`datasets`, `query`, `classification`, `status`, `state`, `onlyNew` daily alerts — zero proxies, zero API key) | ~1.5s | `$4 / 1k` | [Open Actor](https://apify.com/vimplement/openfda-medical-devices-recalls-api) |
@@ -37,7 +38,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 {
   "mcpServers": {
     "vimplement-data-tools": {
-      "url": "https://mcp.apify.com/?actors=vimplement/usaspending-federal-contract-awards-api,vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
+      "url": "https://mcp.apify.com/?actors=vimplement/sec-form-4-insider-trading-api,vimplement/usaspending-federal-contract-awards-api,vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
     }
   }
 }
@@ -45,7 +46,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 
 ---
 
-## 14 Importable n8n Workflow Templates (`n8n_workflows/`)
+## 15 Importable n8n Workflow Templates (`n8n_workflows/`)
 
 Import any JSON file directly in n8n (**Workflows → Import from File**) and replace `YOUR_APIFY_TOKEN`:
 
@@ -63,8 +64,25 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 12. [`12_openfda_recalls_510k_alerts.json`](./n8n_workflows/12_openfda_recalls_510k_alerts.json) — Daily openFDA 510(k) medical device clearance & Class I/II/III device/drug recall monitor (`onlyNew: true`, `datasets: ["510k", "device_recalls", "drug_recalls"]`) extracting K-numbers, regulatory contacts, recalling firms, recall reasons & direct FDA links with ready-to-enable Slack Webhook and Google Sheets outputs.
 13. [`13_eu_ted_public_tenders_alerts.json`](./n8n_workflows/13_eu_ted_public_tenders_alerts.json) — Daily EU & Norway TED v3 public procurement tender monitor (`onlyNew: true`, `countries: ["NOR", "SWE", "DNK"]`, `cpvCodes: ["72000000"]`) extracting publication number, title, buyer name, country, deadline, estimated value, CPV codes & buyer email with ready-to-enable Slack Webhook and Google Sheets outputs.
 14. [`14_usaspending_recompete_alerts.json`](./n8n_workflows/14_usaspending_recompete_alerts.json) — Daily USASpending.gov federal contract awards & recompete alert (`onlyNew: true`, `naicsCodes: ["541511"]`, `minAwardAmountUsd: 1000000`) extracting prime contractor, exact `$` award amount, agency, start → end recompete date, description & direct USASpending link with ready-to-enable Slack Webhook and Google Sheets outputs.
+15. [`15_sec_form_4_insider_buying_alerts.json`](./n8n_workflows/15_sec_form_4_insider_buying_alerts.json) — Daily SEC EDGAR Form 4 C-Suite insider buying alert (`onlyNew: true`, `transactionCodes: ["P"]`, `officersOnly: true`, `minTotalValueUsd: 50000`) extracting ticker, company, insider name & officer title, shares, execution price, total USD whale value, post-trade holdings & direct SEC filing URL with ready-to-enable Slack Webhook, Discord Webhook, Email, and Google Sheets outputs.
+
+## 13 Free Live Browser Checkers (`vimplement-tools.pages.dev`)
+1. [SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/)
+2. [USASpending.gov Federal Contract Awards & Primes](https://vimplement-tools.pages.dev/usaspending-awards/)
+3. [EU & Norway TED Public Tenders Finder](https://vimplement-tools.pages.dev/eu-ted-tenders/)
+4. [FDA 510(k) Clearances & Recall Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/)
+5. [ClinicalTrials.gov Recruiting Trials & PI Contacts](https://vimplement-tools.pages.dev/clinical-trials-finder/)
+6. [SEC Form D Startup Funding & Founder Phone Finder](https://vimplement-tools.pages.dev/sec-form-d-lookup/)
+7. [SAM.gov Federal Contracts & Contracting Officers](https://vimplement-tools.pages.dev/sam-gov-contracts/)
+8. [Kalshi vs Polymarket Live Odds Comparator](https://vimplement-tools.pages.dev/prediction-markets/)
+9. [Norway Brreg Company & CEO Lookup](https://vimplement-tools.pages.dev/norway-brreg-lookup/)
+10. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/)
+11. [B2B Email MX, SPF, DMARC & Gateway Checker](https://vimplement-tools.pages.dev/email-mx-checker/)
+12. [Podcast Host Email & RSS Inspector](https://vimplement-tools.pages.dev/podcast-email-finder/)
+13. [AI Search (GEO) & `/llms.txt` Checker](https://vimplement-tools.pages.dev/ai-search-checker/)
 
 ## Individual Open-Source Repositories
+- https://github.com/bergvictor/apify-sec-form-4-insider-trading-api
 - https://github.com/bergvictor/apify-usaspending-federal-contract-awards-api
 - https://github.com/bergvictor/apify-eu-ted-public-procurement-tenders-api
 - https://github.com/bergvictor/apify-openfda-medical-devices-recalls-api
