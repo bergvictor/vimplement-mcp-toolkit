@@ -4,12 +4,13 @@ Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) too
 
 No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
-## All 11 Hosted Actors (Pay-Per-Event via Apify / MCP)
+## All 12 Hosted Actors (Pay-Per-Event via Apify / MCP)
 
-Try 7 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
+Try 8 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
 
 | Actor | What It Does | Speed | Pricing (PPE) | Apify Store |
 |---|---|---:|---:|---|
+| **SEC Form D Startup Funding & Executives Leads API** | Live official SEC EDGAR Form D private rounds, amount raised, offering size, Rule 506(b)/506(c), executives, signer title & issuer phone (`excludePooledFunds`, `onlyNew` daily alerts — 10x cheaper than `$80/1k` incumbents) | ~2.5s | `$8 / 1k` | [Open Actor](https://apify.com/vimplement/sec-form-d-startup-funding-leads-api) |
 | **SAM.gov US Federal Contracts & Contracting Officers API** | Official active US federal solicitations, NAICS & set-aside filters, response deadlines & contracting officer name, email & phone (`onlyNew` daily alerts) | ~2.5s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/sam-gov-federal-contracts-api) |
 | **Kalshi & Polymarket Prediction Markets API** | Unified live YES/NO implied odds, spreads, 24h volume & liquidity across Kalshi and Polymarket | ~2.0s | `$4 / 1k` | [Open Actor](https://apify.com/vimplement/kalshi-polymarket-prediction-markets-api) |
 | **Podcast Host Email, RSS Feed & Episode Scraper** | Zero-proxy Apple Podcasts & RSS XML parser for `<itunes:email>`, active status (`<=60d`), hosting platform, sponsor signals, MP3 audio & `<podcast:transcript>` | ~2.5s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/podcast-rss-host-email-episode-scraper) |
@@ -32,7 +33,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 {
   "mcpServers": {
     "vimplement-data-tools": {
-      "url": "https://mcp.apify.com/?actors=vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
+      "url": "https://mcp.apify.com/?actors=vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
     }
   }
 }
@@ -40,7 +41,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 
 ---
 
-## 9 Importable n8n Workflow Templates (`n8n_workflows/`)
+## 10 Importable n8n Workflow Templates (`n8n_workflows/`)
 
 Import any JSON file directly in n8n (**Workflows → Import from File**) and replace `YOUR_APIFY_TOKEN`:
 
@@ -53,6 +54,7 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 7. [`07_career_site_ats_job_monitor.json`](./n8n_workflows/07_career_site_ats_job_monitor.json) — Daily hiring-signal monitor across 19 ATS platforms with `onlyNewJobs: true`.
 8. [`08_prediction_market_odds_alerts.json`](./n8n_workflows/08_prediction_market_odds_alerts.json) — Polls live Kalshi & Polymarket odds every 4 hours, filtering contested high-volume markets (15%–85% YES).
 9. [`09_sam_gov_federal_contracts_alerts.json`](./n8n_workflows/09_sam_gov_federal_contracts_alerts.json) — Daily SAM.gov US federal bid monitor (`onlyNew: true`) extracting contracting officer name, email & phone with ready-to-enable Slack Webhook and Google Sheets outputs.
+10. [`10_sec_form_d_startup_funding_alerts.json`](./n8n_workflows/10_sec_form_d_startup_funding_alerts.json) — Daily SEC EDGAR Form D private startup funding alert (`onlyNew: true`, `excludePooledFunds: true`, `minAmountSoldUsd: 500000`) extracting amount raised, executives, signer title & issuer phone with ready-to-enable Slack Webhook and Google Sheets outputs.
 
 ## Individual Open-Source Repositories
 - https://github.com/bergvictor/apify-kalshi-polymarket-prediction-markets-api
