@@ -61,6 +61,10 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 12. [`12_openfda_recalls_510k_alerts.json`](./n8n_workflows/12_openfda_recalls_510k_alerts.json) — Daily openFDA 510(k) medical device clearance & Class I/II/III device/drug recall monitor (`onlyNew: true`, `datasets: ["510k", "device_recalls", "drug_recalls"]`) extracting K-numbers, regulatory contacts, recalling firms, recall reasons & direct FDA links with ready-to-enable Slack Webhook and Google Sheets outputs.
 
 ## Individual Open-Source Repositories
+- https://github.com/bergvictor/apify-openfda-medical-devices-recalls-api
+- https://github.com/bergvictor/apify-clinicaltrials-gov-studies-contacts-api
+- https://github.com/bergvictor/apify-sec-form-d-startup-funding-leads-api
+- https://github.com/bergvictor/apify-sam-gov-federal-contracts-api
 - https://github.com/bergvictor/apify-kalshi-polymarket-prediction-markets-api
 - https://github.com/bergvictor/apify-podcast-rss-host-email-episode-scraper
 - https://github.com/bergvictor/apify-website-contact-pixel-tech-enricher
