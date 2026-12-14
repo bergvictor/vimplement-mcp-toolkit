@@ -1,6 +1,6 @@
 # vimplement MCP & n8n Zero-Proxy Data Toolkit
 
-[![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-13_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
+[![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-14_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
 [![Apify Actors](https://img.shields.io/badge/Apify_Store-17_Actors_%241--%248%2F1k-0066ff)](https://apify.com/vimplement)
 [![MCP Registry](https://img.shields.io/badge/MCP-Streamable_HTTP_server.json-6d28d9)](./server.json)
 [![n8n Workflows](https://img.shields.io/badge/n8n-15_JSON_Templates-ea4b71)](./n8n_workflows)
@@ -12,7 +12,7 @@ No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages ar
 
 ## All 17 Hosted Actors (Pay-Per-Event via Apify / MCP)
 
-Try 13 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
+Try 14 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
 
 | Actor | What It Does | Speed | Pricing (PPE) | Apify Store |
 |---|---|---:|---:|---|
@@ -72,7 +72,7 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 14. [`14_usaspending_recompete_alerts.json`](./n8n_workflows/14_usaspending_recompete_alerts.json) — Daily USASpending.gov federal contract awards & recompete alert (`onlyNew: true`, `naicsCodes: ["541511"]`, `minAwardAmountUsd: 1000000`) extracting prime contractor, exact `$` award amount, agency, start → end recompete date, description & direct USASpending link with ready-to-enable Slack Webhook and Google Sheets outputs.
 15. [`15_sec_form_4_insider_buying_alerts.json`](./n8n_workflows/15_sec_form_4_insider_buying_alerts.json) — Daily SEC EDGAR Form 4 C-Suite insider buying alert (`onlyNew: true`, `transactionCodes: ["P"]`, `officersOnly: true`, `minTotalValueUsd: 50000`) extracting ticker, company, insider name & officer title, shares, execution price, total USD whale value, post-trade holdings & direct SEC filing URL with ready-to-enable Slack Webhook, Discord Webhook, Email, and Google Sheets outputs.
 
-## 13 Free Live Browser Checkers (`vimplement-tools.pages.dev`)
+## 14 Free Live Browser Checkers (`vimplement-tools.pages.dev`)
 1. [SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/)
 2. [USASpending.gov Federal Contract Awards & Primes](https://vimplement-tools.pages.dev/usaspending-awards/)
 3. [EU & Norway TED Public Tenders Finder](https://vimplement-tools.pages.dev/eu-ted-tenders/)
@@ -86,6 +86,7 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 11. [B2B Email MX, SPF, DMARC & Gateway Checker](https://vimplement-tools.pages.dev/email-mx-checker/)
 12. [Podcast Host Email & RSS Inspector](https://vimplement-tools.pages.dev/podcast-email-finder/)
 13. [AI Search (GEO) & `/llms.txt` Checker](https://vimplement-tools.pages.dev/ai-search-checker/)
+14. [Career Site & ATS Job Board Checker](https://vimplement-tools.pages.dev/ats-job-checker/)
 
 ## Individual Open-Source Repositories
 - https://github.com/bergvictor/apify-sec-form-4-insider-trading-api
@@ -103,6 +104,8 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 - https://github.com/bergvictor/apify-website-to-llm-markdown-rag-crawler
 - https://github.com/bergvictor/apify-shopify-store-product-catalog-monitor
 - https://github.com/bergvictor/apify-norway-brreg-company-lead-registry-scraper
+- https://github.com/bergvictor/apify-document-to-markdown
+- https://github.com/bergvictor/apify-career-site-jobs
 
 ---
 
