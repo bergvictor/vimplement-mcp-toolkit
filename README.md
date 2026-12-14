@@ -1,21 +1,22 @@
 # vimplement MCP & n8n Zero-Proxy Data Toolkit
 
-[![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-14_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
-[![Apify Actors](https://img.shields.io/badge/Apify_Store-17_Actors_%241--%248%2F1k-0066ff)](https://apify.com/vimplement)
+[![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-15_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
+[![Apify Actors](https://img.shields.io/badge/Apify_Store-18_Actors_%241--%248%2F1k-0066ff)](https://apify.com/vimplement)
 [![MCP Registry](https://img.shields.io/badge/MCP-Streamable_HTTP_server.json-6d28d9)](./server.json)
-[![n8n Workflows](https://img.shields.io/badge/n8n-15_JSON_Templates-ea4b71)](./n8n_workflows)
+[![n8n Workflows](https://img.shields.io/badge/n8n-16_JSON_Templates-ea4b71)](./n8n_workflows)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155)](./LICENSE)
 
 Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) tools** built for **n8n**, **Make**, **Clay**, **Claude Desktop**, **Cursor**, and autonomous AI agents.
 
 No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
-## All 17 Hosted Actors (Pay-Per-Event via Apify / MCP)
+## All 18 Hosted Actors (Pay-Per-Event via Apify / MCP)
 
-Try 14 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
+Try 15 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
 
 | Actor | What It Does | Speed | Pricing (PPE) | Apify Store |
 |---|---|---:|---:|---|
+| **SEC Form 13F Hedge Fund Holdings API** | Official SEC EDGAR `13F-HR` XML parser for Berkshire Hathaway, Bridgewater, Scion, Pershing Square, Citadel & any 10-digit CIK returning consolidated exact USD position values, full-portfolio weight %, share counts, CUSIPs & `PUT`/`CALL` option flags (`managers`, `minPositionValueUsd`, `issuerFilter`, `includePutCall`, `sortBy`, `maxHoldingsPerManager`, `maxTotalHoldings` — zero proxies, zero API key, vs `$29-$300+/mo` WhaleWisdom / SEC-API.io / FMP) | ~2.0s | `$6 / 1k` | [Open Actor](https://apify.com/vimplement/sec-form-13f-hedge-fund-holdings-api) |
 | **SEC Form 4 Insider Trading API** | Official SEC EDGAR Form 4 XML parser for C-Suite CEO/CFO & director open-market buys (`P`), sells (`S`), share counts, execution prices, total USD whale values & post-trade holdings (`tickers`, `transactionCodes`, `officersOnly`, `minTotalValueUsd`, `daysBack`, `onlyNew` daily alerts — zero proxies, zero API key, vs `$49-$299/mo` incumbents) | ~2.0s | `$6 / 1k` | [Open Actor](https://apify.com/vimplement/sec-form-4-insider-trading-api) |
 | **USASpending.gov Federal Contract Awards & Primes API** | Official U.S. Treasury USASpending.gov federal contract awards, grants & IDVs by keyword, NAICS code, prime contractor, agency & minimum $ value with exact award amounts, start/end recompete dates & direct award links (`awardCategory`, `keywords`, `naicsCodes`, `recipientName`, `agency`, `minAwardAmountUsd`, `daysBack`, `onlyNew` daily alerts — zero proxies, zero API key) | ~1.8s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/usaspending-federal-contract-awards-api) |
 | **EU & Norway TED Public Procurement Tenders API** | Official EU & EEA TED v3 active public tenders across Norway, the Nordics & all EU countries by country, CPV code, keyword & notice type with buyer names, emails, deadlines & estimated values (`countries`, `cpvCodes`, `query`, `noticeTypes`, `daysBack`, `activeOnly`, `onlyNew` daily alerts — zero proxies, zero API key) | ~1.8s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/eu-ted-public-procurement-tenders-api) |
@@ -44,7 +45,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 {
   "mcpServers": {
     "vimplement-data-tools": {
-      "url": "https://mcp.apify.com/?actors=vimplement/sec-form-4-insider-trading-api,vimplement/usaspending-federal-contract-awards-api,vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
+      "url": "https://mcp.apify.com/?actors=vimplement/sec-form-13f-hedge-fund-holdings-api,vimplement/sec-form-4-insider-trading-api,vimplement/usaspending-federal-contract-awards-api,vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
     }
   }
 }
@@ -52,7 +53,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 
 ---
 
-## 15 Importable n8n Workflow Templates (`n8n_workflows/`)
+## 16 Importable n8n Workflow Templates (`n8n_workflows/`)
 
 Import any JSON file directly in n8n (**Workflows → Import from File**) and replace `YOUR_APIFY_TOKEN`:
 
@@ -71,24 +72,27 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 13. [`13_eu_ted_public_tenders_alerts.json`](./n8n_workflows/13_eu_ted_public_tenders_alerts.json) — Daily EU & Norway TED v3 public procurement tender monitor (`onlyNew: true`, `countries: ["NOR", "SWE", "DNK"]`, `cpvCodes: ["72000000"]`) extracting publication number, title, buyer name, country, deadline, estimated value, CPV codes & buyer email with ready-to-enable Slack Webhook and Google Sheets outputs.
 14. [`14_usaspending_recompete_alerts.json`](./n8n_workflows/14_usaspending_recompete_alerts.json) — Daily USASpending.gov federal contract awards & recompete alert (`onlyNew: true`, `naicsCodes: ["541511"]`, `minAwardAmountUsd: 1000000`) extracting prime contractor, exact `$` award amount, agency, start → end recompete date, description & direct USASpending link with ready-to-enable Slack Webhook and Google Sheets outputs.
 15. [`15_sec_form_4_insider_buying_alerts.json`](./n8n_workflows/15_sec_form_4_insider_buying_alerts.json) — Daily SEC EDGAR Form 4 C-Suite insider buying alert (`onlyNew: true`, `transactionCodes: ["P"]`, `officersOnly: true`, `minTotalValueUsd: 50000`) extracting ticker, company, insider name & officer title, shares, execution price, total USD whale value, post-trade holdings & direct SEC filing URL with ready-to-enable Slack Webhook, Discord Webhook, Email, and Google Sheets outputs.
+16. [`16_sec_form_13f_whale_holdings_tracker.json`](./n8n_workflows/16_sec_form_13f_whale_holdings_tracker.json) — Weekly SEC EDGAR Form 13F hedge fund whale holdings tracker (`managers`, `minPositionValueUsd: 10000000`, `maxHoldingsPerManager: 25`, `maxTotalHoldings: 100`) extracting manager, issuer, CUSIP, exact USD position value, full-portfolio weight %, `PUT`/`CALL` flags & direct SEC 13F filing URL with ready-to-enable Slack Webhook, Discord Webhook, Email, and Google Sheets outputs.
 
-## 14 Free Live Browser Checkers (`vimplement-tools.pages.dev`)
-1. [SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/)
-2. [USASpending.gov Federal Contract Awards & Primes](https://vimplement-tools.pages.dev/usaspending-awards/)
-3. [EU & Norway TED Public Tenders Finder](https://vimplement-tools.pages.dev/eu-ted-tenders/)
-4. [FDA 510(k) Clearances & Recall Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/)
-5. [ClinicalTrials.gov Recruiting Trials & PI Contacts](https://vimplement-tools.pages.dev/clinical-trials-finder/)
-6. [SEC Form D Startup Funding & Founder Phone Finder](https://vimplement-tools.pages.dev/sec-form-d-lookup/)
-7. [SAM.gov Federal Contracts & Contracting Officers](https://vimplement-tools.pages.dev/sam-gov-contracts/)
-8. [Kalshi vs Polymarket Live Odds Comparator](https://vimplement-tools.pages.dev/prediction-markets/)
-9. [Norway Brreg Company & CEO Lookup](https://vimplement-tools.pages.dev/norway-brreg-lookup/)
-10. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/)
-11. [B2B Email MX, SPF, DMARC & Gateway Checker](https://vimplement-tools.pages.dev/email-mx-checker/)
-12. [Podcast Host Email & RSS Inspector](https://vimplement-tools.pages.dev/podcast-email-finder/)
-13. [AI Search (GEO) & `/llms.txt` Checker](https://vimplement-tools.pages.dev/ai-search-checker/)
-14. [Career Site & ATS Job Board Checker](https://vimplement-tools.pages.dev/ats-job-checker/)
+## 15 Free Live Browser Checkers (`vimplement-tools.pages.dev`)
+1. [SEC Form 13F Hedge Fund Holdings Lookup](https://vimplement-tools.pages.dev/sec-13f-holdings/)
+2. [SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/)
+3. [USASpending.gov Federal Contract Awards & Primes](https://vimplement-tools.pages.dev/usaspending-awards/)
+4. [EU & Norway TED Public Tenders Finder](https://vimplement-tools.pages.dev/eu-ted-tenders/)
+5. [FDA 510(k) Clearances & Recall Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/)
+6. [ClinicalTrials.gov Recruiting Trials & PI Contacts](https://vimplement-tools.pages.dev/clinical-trials-finder/)
+7. [SEC Form D Startup Funding & Founder Phone Finder](https://vimplement-tools.pages.dev/sec-form-d-lookup/)
+8. [SAM.gov Federal Contracts & Contracting Officers](https://vimplement-tools.pages.dev/sam-gov-contracts/)
+9. [Kalshi vs Polymarket Live Odds Comparator](https://vimplement-tools.pages.dev/prediction-markets/)
+10. [Norway Brreg Company & CEO Lookup](https://vimplement-tools.pages.dev/norway-brreg-lookup/)
+11. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/)
+12. [B2B Email MX, SPF, DMARC & Gateway Checker](https://vimplement-tools.pages.dev/email-mx-checker/)
+13. [Podcast Host Email & RSS Inspector](https://vimplement-tools.pages.dev/podcast-email-finder/)
+14. [AI Search (GEO) & `/llms.txt` Checker](https://vimplement-tools.pages.dev/ai-search-checker/)
+15. [Career Site & ATS Job Board Checker](https://vimplement-tools.pages.dev/ats-job-checker/)
 
 ## Individual Open-Source Repositories
+- https://github.com/bergvictor/apify-sec-form-13f-holdings
 - https://github.com/bergvictor/apify-sec-form-4-insider-trading-api
 - https://github.com/bergvictor/apify-usaspending-federal-contract-awards-api
 - https://github.com/bergvictor/apify-eu-ted-public-procurement-tenders-api
