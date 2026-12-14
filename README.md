@@ -1,21 +1,22 @@
 # vimplement MCP & n8n Zero-Proxy Data Toolkit
 
-[![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-16_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
-[![Apify Actors](https://img.shields.io/badge/Apify_Store-19_Actors_%241--%248%2F1k-0066ff)](https://apify.com/vimplement)
+[![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-17_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
+[![Apify Actors](https://img.shields.io/badge/Apify_Store-20_Actors_%241--%248%2F1k-0066ff)](https://apify.com/vimplement)
 [![MCP Registry](https://img.shields.io/badge/MCP-Streamable_HTTP_server.json-6d28d9)](./server.json)
-[![n8n Workflows](https://img.shields.io/badge/n8n-17_JSON_Templates-ea4b71)](./n8n_workflows)
+[![n8n Workflows](https://img.shields.io/badge/n8n-18_JSON_Templates-ea4b71)](./n8n_workflows)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155)](./LICENSE)
 
 Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) tools** built for **n8n**, **Make**, **Clay**, **Claude Desktop**, **Cursor**, and autonomous AI agents.
 
 No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
-## All 19 Hosted Actors (Pay-Per-Event via Apify / MCP)
+## All 20 Hosted Actors (Pay-Per-Event via Apify / MCP)
 
-Try 16 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
+Try 17 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
 
 | Actor | What It Does | Speed | Pricing (PPE) | Apify Store |
 |---|---|---:|---:|---|
+| **OpenFDA Drug Shortages & NDC Approvals API** | Official `api.fda.gov` parser for active/resolved/discontinued US FDA Drug Shortages and Drugs@FDA NDA/ANDA/BLA approvals with package NDCs, availability flags, shortage reasons, dosage forms, manufacturer contacts, ISO `YYYY-MM-DD` dates & `onlyNew` daily alerts (`dataset`, `query`, `status`, `dosageForm`, `onlyNew`, `maxRecords` — zero proxies, zero API key, vs `$400-$2,000+/mo` Cortellis / Evaluate / hospital trackers) | ~1.5s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/openfda-drug-shortages-ndc-approvals-api) |
 | **US Federal Register Rules & Executive Orders API** | Official `federalregister.gov/api/v1` parser for Presidential Executive Orders, Final Rules, Proposed Rules & Agency Notices with EO 12866 economically significant flags, normalized agencies (`SEC`, `FDA`, `FTC`, `EPA`, `DOD`), CFR citations, effective dates, comment deadlines & `onlyNew` daily alerts (`query`, `documentTypes`, `presidentialDocTypes`, `agencies`, `significantOnly`, `daysBack`, `onlyNew`, `maxDocuments` — zero proxies, zero API key, vs `$300-$1,500+/mo` Bloomberg Gov / FiscalNote / Regology) | ~1.5s | `$5 / 1k` | [Open Actor](https://apify.com/vimplement/federal-register-rules-executive-orders-api) |
 | **SEC Form 13F Hedge Fund Holdings API** | Official SEC EDGAR `13F-HR` XML parser for Berkshire Hathaway, Bridgewater, Scion, Pershing Square, Citadel & any 10-digit CIK returning consolidated exact USD position values, full-portfolio weight %, share counts, CUSIPs & `PUT`/`CALL` option flags (`managers`, `minPositionValueUsd`, `issuerFilter`, `includePutCall`, `sortBy`, `maxHoldingsPerManager`, `maxTotalHoldings` — zero proxies, zero API key, vs `$29-$300+/mo` WhaleWisdom / SEC-API.io / FMP) | ~2.0s | `$6 / 1k` | [Open Actor](https://apify.com/vimplement/sec-form-13f-hedge-fund-holdings-api) |
 | **SEC Form 4 Insider Trading API** | Official SEC EDGAR Form 4 XML parser for C-Suite CEO/CFO & director open-market buys (`P`), sells (`S`), share counts, execution prices, total USD whale values & post-trade holdings (`tickers`, `transactionCodes`, `officersOnly`, `minTotalValueUsd`, `daysBack`, `onlyNew` daily alerts — zero proxies, zero API key, vs `$49-$299/mo` incumbents) | ~2.0s | `$6 / 1k` | [Open Actor](https://apify.com/vimplement/sec-form-4-insider-trading-api) |
@@ -46,7 +47,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 {
   "mcpServers": {
     "vimplement-data-tools": {
-      "url": "https://mcp.apify.com/?actors=vimplement/federal-register-rules-executive-orders-api,vimplement/sec-form-13f-hedge-fund-holdings-api,vimplement/sec-form-4-insider-trading-api,vimplement/usaspending-federal-contract-awards-api,vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
+      "url": "https://mcp.apify.com/?actors=vimplement/openfda-drug-shortages-ndc-approvals-api,vimplement/federal-register-rules-executive-orders-api,vimplement/sec-form-13f-hedge-fund-holdings-api,vimplement/sec-form-4-insider-trading-api,vimplement/usaspending-federal-contract-awards-api,vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs"
     }
   }
 }
@@ -54,7 +55,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 
 ---
 
-## 17 Importable n8n Workflow Templates (`n8n_workflows/`)
+## 18 Importable n8n Workflow Templates (`n8n_workflows/`)
 
 Import any JSON file directly in n8n (**Workflows → Import from File**) and replace `YOUR_APIFY_TOKEN`:
 
@@ -75,26 +76,29 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 15. [`15_sec_form_4_insider_buying_alerts.json`](./n8n_workflows/15_sec_form_4_insider_buying_alerts.json) — Daily SEC EDGAR Form 4 C-Suite insider buying alert (`onlyNew: true`, `transactionCodes: ["P"]`, `officersOnly: true`, `minTotalValueUsd: 50000`) extracting ticker, company, insider name & officer title, shares, execution price, total USD whale value, post-trade holdings & direct SEC filing URL with ready-to-enable Slack Webhook, Discord Webhook, Email, and Google Sheets outputs.
 16. [`16_sec_form_13f_whale_holdings_tracker.json`](./n8n_workflows/16_sec_form_13f_whale_holdings_tracker.json) — Weekly SEC EDGAR Form 13F hedge fund whale holdings tracker (`managers`, `minPositionValueUsd: 10000000`, `maxHoldingsPerManager: 25`, `maxTotalHoldings: 100`) extracting manager, issuer, CUSIP, exact USD position value, full-portfolio weight %, `PUT`/`CALL` flags & direct SEC 13F filing URL with ready-to-enable Slack Webhook, Discord Webhook, Email, and Google Sheets outputs.
 17. [`17_federal_register_rules_executive_orders_alerts.json`](./n8n_workflows/17_federal_register_rules_executive_orders_alerts.json) — Daily US Federal Register Rules & Executive Orders alert (`onlyNew: true`, `documentTypes: ["RULE", "PRORULE", "PRESDOCU"]`, `daysBack: 7`, optional `agencies`, `query`, `significantOnly`) extracting `documentNumber`, `title`, `type`, `executiveOrderNumber`, `agencies`, `significant`, `commentsCloseOn`, `cfrReferences` & `htmlUrl` with ready-to-enable Slack Webhook, Discord Webhook, Email, and Google Sheets outputs.
+18. [`18_fda_drug_shortages_approvals_alerts.json`](./n8n_workflows/18_fda_drug_shortages_approvals_alerts.json) — Daily US FDA Drug Shortages & Drugs@FDA Approvals alert (`dataset: "shortages"`, `status: "Current"`, `onlyNew: true`, optional `query`, `dosageForm`, `maxRecords`) extracting `genericName`, `brandName`, `companyName`, `status`, `availability`, `shortageReason`, `dosageForm`, `packageNdc`, `applicationNumber`, `updateDate` & `sourceUrl` with ready-to-enable Slack Webhook, Discord Webhook, Email, and Google Sheets outputs.
 
-## 16 Free Live Browser Checkers (`vimplement-tools.pages.dev`)
-1. [US Federal Register Rules & Executive Orders Lookup](https://vimplement-tools.pages.dev/federal-register/)
-2. [SEC Form 13F Hedge Fund Holdings Lookup](https://vimplement-tools.pages.dev/sec-13f-holdings/)
-3. [SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/)
-4. [USASpending.gov Federal Contract Awards & Primes](https://vimplement-tools.pages.dev/usaspending-awards/)
-5. [EU & Norway TED Public Tenders Finder](https://vimplement-tools.pages.dev/eu-ted-tenders/)
-6. [FDA 510(k) Clearances & Recall Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/)
-7. [ClinicalTrials.gov Recruiting Trials & PI Contacts](https://vimplement-tools.pages.dev/clinical-trials-finder/)
-8. [SEC Form D Startup Funding & Founder Phone Finder](https://vimplement-tools.pages.dev/sec-form-d-lookup/)
-9. [SAM.gov Federal Contracts & Contracting Officers](https://vimplement-tools.pages.dev/sam-gov-contracts/)
-10. [Kalshi vs Polymarket Live Odds Comparator](https://vimplement-tools.pages.dev/prediction-markets/)
-11. [Norway Brreg Company & CEO Lookup](https://vimplement-tools.pages.dev/norway-brreg-lookup/)
-12. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/)
-13. [B2B Email MX, SPF, DMARC & Gateway Checker](https://vimplement-tools.pages.dev/email-mx-checker/)
-14. [Podcast Host Email & RSS Inspector](https://vimplement-tools.pages.dev/podcast-email-finder/)
-15. [AI Search (GEO) & `/llms.txt` Checker](https://vimplement-tools.pages.dev/ai-search-checker/)
-16. [Career Site & ATS Job Board Checker](https://vimplement-tools.pages.dev/ats-job-checker/)
+## 17 Free Live Browser Checkers (`vimplement-tools.pages.dev`)
+1. [US FDA Drug Shortages & Drugs@FDA Approvals Lookup](https://vimplement-tools.pages.dev/fda-drug-shortages/)
+2. [US Federal Register Rules & Executive Orders Lookup](https://vimplement-tools.pages.dev/federal-register/)
+3. [SEC Form 13F Hedge Fund Holdings Lookup](https://vimplement-tools.pages.dev/sec-13f-holdings/)
+4. [SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/)
+5. [USASpending.gov Federal Contract Awards & Primes](https://vimplement-tools.pages.dev/usaspending-awards/)
+6. [EU & Norway TED Public Tenders Finder](https://vimplement-tools.pages.dev/eu-ted-tenders/)
+7. [FDA 510(k) Clearances & Recall Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/)
+8. [ClinicalTrials.gov Recruiting Trials & PI Contacts](https://vimplement-tools.pages.dev/clinical-trials-finder/)
+9. [SEC Form D Startup Funding & Founder Phone Finder](https://vimplement-tools.pages.dev/sec-form-d-lookup/)
+10. [SAM.gov Federal Contracts & Contracting Officers](https://vimplement-tools.pages.dev/sam-gov-contracts/)
+11. [Kalshi vs Polymarket Live Odds Comparator](https://vimplement-tools.pages.dev/prediction-markets/)
+12. [Norway Brreg Company & CEO Lookup](https://vimplement-tools.pages.dev/norway-brreg-lookup/)
+13. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/)
+14. [B2B Email MX, SPF, DMARC & Gateway Checker](https://vimplement-tools.pages.dev/email-mx-checker/)
+15. [Podcast Host Email & RSS Inspector](https://vimplement-tools.pages.dev/podcast-email-finder/)
+16. [AI Search (GEO) & `/llms.txt` Checker](https://vimplement-tools.pages.dev/ai-search-checker/)
+17. [Career Site & ATS Job Board Checker](https://vimplement-tools.pages.dev/ats-job-checker/)
 
 ## Individual Open-Source Repositories
+- https://github.com/bergvictor/apify-openfda-drug-shortages-api
 - https://github.com/bergvictor/apify-federal-register-rules-api
 - https://github.com/bergvictor/apify-sec-form-13f-holdings
 - https://github.com/bergvictor/apify-sec-form-4-insider-trading-api
