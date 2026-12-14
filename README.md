@@ -1,5 +1,11 @@
 # vimplement MCP & n8n Zero-Proxy Data Toolkit
 
+[![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-13_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
+[![Apify Actors](https://img.shields.io/badge/Apify_Store-17_Actors_%241--%248%2F1k-0066ff)](https://apify.com/vimplement)
+[![MCP Registry](https://img.shields.io/badge/MCP-Streamable_HTTP_server.json-6d28d9)](./server.json)
+[![n8n Workflows](https://img.shields.io/badge/n8n-15_JSON_Templates-ea4b71)](./n8n_workflows)
+[![License: MIT](https://img.shields.io/badge/License-MIT-334155)](./LICENSE)
+
 Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) tools** built for **n8n**, **Make**, **Clay**, **Claude Desktop**, **Cursor**, and autonomous AI agents.
 
 No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
@@ -32,7 +38,7 @@ Try 13 live zero-signup browser checkers first at **[vimplement-tools.pages.dev]
 
 ## 10-Second MCP Setup (Claude Desktop / Cursor / Windsurf)
 
-Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into your MCP client config and set `APIFY_TOKEN`:
+Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into your MCP client config and set `APIFY_TOKEN` (registry metadata in [`server.json`](./server.json) and [`glama.json`](./glama.json)):
 
 ```json
 {
@@ -97,3 +103,9 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 - https://github.com/bergvictor/apify-website-to-llm-markdown-rag-crawler
 - https://github.com/bergvictor/apify-shopify-store-product-catalog-monitor
 - https://github.com/bergvictor/apify-norway-brreg-company-lead-registry-scraper
+
+---
+
+## Done-For-You Setup ($299 flat, 48h)
+
+Need these SEC, GovCon, EU TED, FDA, ClinicalTrials, or B2B data feeds wired into your Slack, Discord, Google Sheets, CRM, or n8n instance? Email **victor.berg@vimplement.com** with the feeds and filters you want for a $299 flat setup delivered in 48 hours.

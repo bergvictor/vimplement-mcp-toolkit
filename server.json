@@ -1,0 +1,163 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bergvictor/vimplement-mcp-toolkit",
+  "title": "vimplement Zero-Proxy Data & GovCon MCP Toolkit",
+  "description": "17 zero-proxy Apify MCP tools ($1-$8/1k): SEC Form 4/D, USASpending, SAM.gov, EU TED, FDA, Shopify",
+  "version": "1.17.0",
+  "websiteUrl": "https://vimplement-tools.pages.dev",
+  "repository": {
+    "url": "https://github.com/bergvictor/vimplement-mcp-toolkit",
+    "source": "github",
+    "id": "1486628289"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=vimplement/sec-form-4-insider-trading-api,vimplement/usaspending-federal-contract-awards-api,vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in Bearer format",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_token}",
+          "variables": {
+            "apify_token": {
+              "description": "Your Apify personal API token from console.apify.com",
+              "format": "string",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "license": "MIT",
+      "maintainer": "bergvictor",
+      "contact": "victor.berg@vimplement.com",
+      "liveDemosUrl": "https://vimplement-tools.pages.dev",
+      "pricingModel": "Pay-Per-Event ($1-$8 per 1,000 results)",
+      "n8nWorkflowTemplates": 15,
+      "tools": [
+        {
+          "actor": "vimplement/sec-form-4-insider-trading-api",
+          "name": "SEC Form 4 Insider Trading API",
+          "pricePer1kUsd": 6,
+          "storeUrl": "https://apify.com/vimplement/sec-form-4-insider-trading-api",
+          "demoUrl": "https://vimplement-tools.pages.dev/sec-insider-trades/"
+        },
+        {
+          "actor": "vimplement/usaspending-federal-contract-awards-api",
+          "name": "USASpending.gov Federal Contract Awards & Primes API",
+          "pricePer1kUsd": 5,
+          "storeUrl": "https://apify.com/vimplement/usaspending-federal-contract-awards-api",
+          "demoUrl": "https://vimplement-tools.pages.dev/usaspending-awards/"
+        },
+        {
+          "actor": "vimplement/eu-ted-public-procurement-tenders-api",
+          "name": "EU & Norway TED Public Procurement Tenders API",
+          "pricePer1kUsd": 5,
+          "storeUrl": "https://apify.com/vimplement/eu-ted-public-procurement-tenders-api",
+          "demoUrl": "https://vimplement-tools.pages.dev/eu-ted-tenders/"
+        },
+        {
+          "actor": "vimplement/openfda-medical-devices-recalls-api",
+          "name": "OpenFDA Medical Devices (510k) & Recalls API",
+          "pricePer1kUsd": 4,
+          "storeUrl": "https://apify.com/vimplement/openfda-medical-devices-recalls-api",
+          "demoUrl": "https://vimplement-tools.pages.dev/fda-device-lookup/"
+        },
+        {
+          "actor": "vimplement/clinicaltrials-gov-studies-contacts-api",
+          "name": "ClinicalTrials.gov Recruiting Studies & Contacts API",
+          "pricePer1kUsd": 4,
+          "storeUrl": "https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api",
+          "demoUrl": "https://vimplement-tools.pages.dev/clinical-trials-finder/"
+        },
+        {
+          "actor": "vimplement/sec-form-d-startup-funding-leads-api",
+          "name": "SEC Form D Startup Funding & Executives Leads API",
+          "pricePer1kUsd": 8,
+          "storeUrl": "https://apify.com/vimplement/sec-form-d-startup-funding-leads-api",
+          "demoUrl": "https://vimplement-tools.pages.dev/sec-form-d-lookup/"
+        },
+        {
+          "actor": "vimplement/sam-gov-federal-contracts-api",
+          "name": "SAM.gov US Federal Contracts & Contracting Officers API",
+          "pricePer1kUsd": 5,
+          "storeUrl": "https://apify.com/vimplement/sam-gov-federal-contracts-api",
+          "demoUrl": "https://vimplement-tools.pages.dev/sam-gov-contracts/"
+        },
+        {
+          "actor": "vimplement/kalshi-polymarket-prediction-markets-api",
+          "name": "Kalshi & Polymarket Prediction Markets API",
+          "pricePer1kUsd": 4,
+          "storeUrl": "https://apify.com/vimplement/kalshi-polymarket-prediction-markets-api",
+          "demoUrl": "https://vimplement-tools.pages.dev/prediction-markets/"
+        },
+        {
+          "actor": "vimplement/podcast-rss-host-email-episode-scraper",
+          "name": "Podcast Host Email, RSS Feed & Episode Scraper",
+          "pricePer1kUsd": 5,
+          "storeUrl": "https://apify.com/vimplement/podcast-rss-host-email-episode-scraper",
+          "demoUrl": "https://vimplement-tools.pages.dev/podcast-email-finder/"
+        },
+        {
+          "actor": "vimplement/website-contact-pixel-tech-enricher",
+          "name": "Website Contact, Ad Pixel & Tech Enricher",
+          "pricePer1kUsd": 5,
+          "storeUrl": "https://apify.com/vimplement/website-contact-pixel-tech-enricher"
+        },
+        {
+          "actor": "vimplement/b2b-email-mx-smtp-deliverability-verifier",
+          "name": "B2B Email MX, SPF, DMARC & Provider Verifier",
+          "pricePer1kUsd": 3,
+          "storeUrl": "https://apify.com/vimplement/b2b-email-mx-smtp-deliverability-verifier",
+          "demoUrl": "https://vimplement-tools.pages.dev/email-mx-checker/"
+        },
+        {
+          "actor": "vimplement/ai-search-geo-llms-txt-readiness-auditor",
+          "name": "AI Search (GEO) & llms.txt Readiness Auditor",
+          "pricePer1kUsd": 5,
+          "storeUrl": "https://apify.com/vimplement/ai-search-geo-llms-txt-readiness-auditor",
+          "demoUrl": "https://vimplement-tools.pages.dev/ai-search-checker/"
+        },
+        {
+          "actor": "vimplement/website-to-llm-markdown-rag-crawler",
+          "name": "Website & Docs to LLM Markdown RAG Crawler",
+          "pricePer1kUsd": 2,
+          "storeUrl": "https://apify.com/vimplement/website-to-llm-markdown-rag-crawler"
+        },
+        {
+          "actor": "vimplement/shopify-store-product-catalog-monitor",
+          "name": "Shopify Store Product, Price & Stock Scraper",
+          "pricePer1kUsd": 1,
+          "storeUrl": "https://apify.com/vimplement/shopify-store-product-catalog-monitor",
+          "demoUrl": "https://vimplement-tools.pages.dev/shopify-inspector/"
+        },
+        {
+          "actor": "vimplement/norway-brreg-company-lead-registry-scraper",
+          "name": "Norway Brreg B2B Company & CEO Registry",
+          "pricePer1kUsd": 5,
+          "storeUrl": "https://apify.com/vimplement/norway-brreg-company-lead-registry-scraper",
+          "demoUrl": "https://vimplement-tools.pages.dev/norway-brreg-lookup/"
+        },
+        {
+          "actor": "vimplement/document-to-markdown",
+          "name": "PDF & Document to Markdown",
+          "pricePer1kUsd": 4,
+          "storeUrl": "https://apify.com/vimplement/document-to-markdown"
+        },
+        {
+          "actor": "vimplement/career-site-jobs",
+          "name": "Career Site & ATS Jobs Scraper API",
+          "pricePer1kUsd": 2,
+          "storeUrl": "https://apify.com/vimplement/career-site-jobs"
+        }
+      ]
+    }
+  }
+}
