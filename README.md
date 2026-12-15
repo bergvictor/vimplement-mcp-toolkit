@@ -1,9 +1,10 @@
 # vimplement MCP & n8n Zero-Proxy Data Toolkit
 
-[![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-19_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
+[![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-20_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
 [![Apify Actors](https://img.shields.io/badge/Apify_Store-20_Actors_%241--%248%2F1k-0066ff)](https://apify.com/vimplement)
 [![MCP Registry](https://img.shields.io/badge/MCP-Streamable_HTTP_server.json-6d28d9)](./server.json)
-[![n8n Workflows](https://img.shields.io/badge/n8n-20_JSON_Templates-ea4b71)](./n8n_workflows)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/bergvictor/vimplement-mcp-toolkit)
+[![n8n Workflows](https://img.shields.io/badge/n8n-21_JSON_Templates-ea4b71)](./n8n_workflows)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155)](./LICENSE)
 
 Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) tools** built for **n8n**, **Make**, **Clay**, **Claude Desktop**, **Cursor**, and autonomous AI agents.
@@ -12,7 +13,7 @@ No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages ar
 
 ## All 20 Hosted Actors (Pay-Per-Event via Apify / MCP)
 
-Try 19 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
+Try 20 live zero-signup browser checkers first at **[vimplement-tools.pages.dev](https://vimplement-tools.pages.dev)**.
 
 | Actor | What It Does | Speed | Pricing (PPE) | Apify Store |
 |---|---|---:|---:|---|
@@ -55,7 +56,7 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 
 ---
 
-## 20 Importable n8n Workflow Templates (`n8n_workflows/`)
+## 21 Importable n8n Workflow Templates (`n8n_workflows/`)
 
 Import any JSON file directly in n8n (**Workflows → Import from File**) and replace `YOUR_APIFY_TOKEN`:
 
@@ -79,27 +80,29 @@ Import any JSON file directly in n8n (**Workflows → Import from File**) and re
 18. [`18_fda_drug_shortages_approvals_alerts.json`](./n8n_workflows/18_fda_drug_shortages_approvals_alerts.json) — Daily US FDA Drug Shortages & Drugs@FDA Approvals alert (`dataset: "shortages"`, `status: "Current"`, `onlyNew: true`, optional `query`, `dosageForm`, `maxRecords`) extracting `genericName`, `brandName`, `companyName`, `status`, `availability`, `shortageReason`, `dosageForm`, `packageNdc`, `applicationNumber`, `updateDate` & `sourceUrl` with ready-to-enable Slack Webhook, Discord Webhook, Email, and Google Sheets outputs.
 19. [`19_sec_form_8k_cyber_ma_alerts.json`](./n8n_workflows/19_sec_form_8k_cyber_ma_alerts.json) — Daily SEC EDGAR Form 8-K Material Events alert (`itemCodes: ["1.05", "5.02", "1.01"]`, `onlyNew: true`, optional `query`, `daysBack`, `maxFilings`) tracking Item 1.05 cyber breaches, Item 5.02 CEO/C-Suite changes & Item 1.01/2.01 M&A agreements with category-based Slack Webhook routing (Cyber / High-Risk, CEO / C-Suite, M&A Deals, General 8-K) plus Discord Webhook, Email, and Google Sheets outputs.
 20. [`20_cisa_kev_ransomware_cve_alerts.json`](./n8n_workflows/20_cisa_kev_ransomware_cve_alerts.json) — Daily CISA KEV Zero-Day & Ransomware CVE SecOps alert (`source: "kev"`, `onlyNew: true`, optional `query`, `ransomwareOnly`, `minSeverity`, `daysBack`, `maxRecords`) routing ransomware-confirmed KEVs to Urgent Slack, PagerDuty Events v2 & Urgent Email and standard CISA KEVs to SecOps Slack, while logging every alert to Google Sheets.
+21. [`21_openalex_funded_research_alerts.json`](./n8n_workflows/21_openalex_funded_research_alerts.json) — Daily OpenAlex funded research papers & grants alert (`hasGrantsOnly: true`, `onlyNew: true`, optional `query`, `countryCode`, `daysBack`, `openAccessOnly`, `sortBy`, `maxWorks`) routing high-impact grant breakthroughs to dedicated Slack R&D alerts and logging every paper, funder award ID, corresponding author, DOI & OA PDF to Google Sheets.
 
-## 19 Free Live Browser Checkers (`vimplement-tools.pages.dev`)
-1. [CISA KEV & NIST NVD CVE Vulnerability Lookup](https://vimplement-tools.pages.dev/cve-kev-lookup/)
-2. [SEC Form 8-K Material Events Lookup](https://vimplement-tools.pages.dev/sec-8k-events/)
-3. [US FDA Drug Shortages & Drugs@FDA Approvals Lookup](https://vimplement-tools.pages.dev/fda-drug-shortages/)
-4. [US Federal Register Rules & Executive Orders Lookup](https://vimplement-tools.pages.dev/federal-register/)
-5. [SEC Form 13F Hedge Fund Holdings Lookup](https://vimplement-tools.pages.dev/sec-13f-holdings/)
-6. [SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/)
-7. [USASpending.gov Federal Contract Awards & Primes](https://vimplement-tools.pages.dev/usaspending-awards/)
-8. [EU & Norway TED Public Tenders Finder](https://vimplement-tools.pages.dev/eu-ted-tenders/)
-9. [FDA 510(k) Clearances & Recall Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/)
-10. [ClinicalTrials.gov Recruiting Trials & PI Contacts](https://vimplement-tools.pages.dev/clinical-trials-finder/)
-11. [SEC Form D Startup Funding & Founder Phone Finder](https://vimplement-tools.pages.dev/sec-form-d-lookup/)
-12. [SAM.gov Federal Contracts & Contracting Officers](https://vimplement-tools.pages.dev/sam-gov-contracts/)
-13. [Kalshi vs Polymarket Live Odds Comparator](https://vimplement-tools.pages.dev/prediction-markets/)
-14. [Norway Brreg Company & CEO Lookup](https://vimplement-tools.pages.dev/norway-brreg-lookup/)
-15. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/)
-16. [B2B Email MX, SPF, DMARC & Gateway Checker](https://vimplement-tools.pages.dev/email-mx-checker/)
-17. [Podcast Host Email & RSS Inspector](https://vimplement-tools.pages.dev/podcast-email-finder/)
-18. [AI Search (GEO) & `/llms.txt` Checker](https://vimplement-tools.pages.dev/ai-search-checker/)
-19. [Career Site & ATS Job Board Checker](https://vimplement-tools.pages.dev/ats-job-checker/)
+## 20 Free Live Browser Checkers (`vimplement-tools.pages.dev`)
+1. [OpenAlex Research Papers, Grants & Corresponding Authors Lookup](https://vimplement-tools.pages.dev/research-grants-lookup/)
+2. [CISA KEV & NIST NVD CVE Vulnerability Lookup](https://vimplement-tools.pages.dev/cve-kev-lookup/)
+3. [SEC Form 8-K Material Events Lookup](https://vimplement-tools.pages.dev/sec-8k-events/)
+4. [US FDA Drug Shortages & Drugs@FDA Approvals Lookup](https://vimplement-tools.pages.dev/fda-drug-shortages/)
+5. [US Federal Register Rules & Executive Orders Lookup](https://vimplement-tools.pages.dev/federal-register/)
+6. [SEC Form 13F Hedge Fund Holdings Lookup](https://vimplement-tools.pages.dev/sec-13f-holdings/)
+7. [SEC Form 4 Insider Trading Lookup](https://vimplement-tools.pages.dev/sec-insider-trades/)
+8. [USASpending.gov Federal Contract Awards & Primes](https://vimplement-tools.pages.dev/usaspending-awards/)
+9. [EU & Norway TED Public Tenders Finder](https://vimplement-tools.pages.dev/eu-ted-tenders/)
+10. [FDA 510(k) Clearances & Recall Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/)
+11. [ClinicalTrials.gov Recruiting Trials & PI Contacts](https://vimplement-tools.pages.dev/clinical-trials-finder/)
+12. [SEC Form D Startup Funding & Founder Phone Finder](https://vimplement-tools.pages.dev/sec-form-d-lookup/)
+13. [SAM.gov Federal Contracts & Contracting Officers](https://vimplement-tools.pages.dev/sam-gov-contracts/)
+14. [Kalshi vs Polymarket Live Odds Comparator](https://vimplement-tools.pages.dev/prediction-markets/)
+15. [Norway Brreg Company & CEO Lookup](https://vimplement-tools.pages.dev/norway-brreg-lookup/)
+16. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/)
+17. [B2B Email MX, SPF, DMARC & Gateway Checker](https://vimplement-tools.pages.dev/email-mx-checker/)
+18. [Podcast Host Email & RSS Inspector](https://vimplement-tools.pages.dev/podcast-email-finder/)
+19. [AI Search (GEO) & `/llms.txt` Checker](https://vimplement-tools.pages.dev/ai-search-checker/)
+20. [Career Site & ATS Job Board Checker](https://vimplement-tools.pages.dev/ats-job-checker/)
 
 ## Individual Open-Source Repositories
 - https://github.com/bergvictor/apify-openfda-drug-shortages-api
