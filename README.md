@@ -15,7 +15,7 @@ No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages ar
 > - **Try 22 Free Zero-Signup Checkers Live:** https://vimplement-tools.pages.dev
 > - **Generate Exact MCP Config (Claude / Cursor / VS Code / Windsurf / n8n):** https://vimplement-tools.pages.dev/mcp-server/
 > - **Copy/Download 22 Importable n8n Workflows:** https://vimplement-tools.pages.dev/n8n-templates/
-> - **Pricing Comparisons vs `$500–$2,000/mo` SaaS:** [SEC EDGAR Suite](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/) · [US & EU GovCon Suite](https://vimplement-tools.pages.dev/govcon-tenders-api/) · [SecOps CISA/8-K Suite](https://vimplement-tools.pages.dev/secops-cyber-threat-api/) · [Pharma & FDA Suite](https://vimplement-tools.pages.dev/pharma-biotech-fda-api/)
+> - **Pricing Comparisons vs `$500–$2,000/mo` SaaS:** [SEC EDGAR Suite](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/) · [US & EU GovCon Suite](https://vimplement-tools.pages.dev/govcon-tenders-api/) · [SecOps CISA/8-K Suite](https://vimplement-tools.pages.dev/secops-cyber-threat-api/) · [Pharma & FDA Suite](https://vimplement-tools.pages.dev/pharma-biotech-fda-api/) · [Compliance & OFAC RegTech Suite](https://vimplement-tools.pages.dev/compliance-sanctions-regtech-api/)
 > - **Need a custom pipeline wired in 48h (`$299` Flat, `$0` Retainer)?** https://vimplement-tools.pages.dev/dfy-setup/
 
 ---
@@ -71,9 +71,22 @@ Copy [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json) into y
 
 ---
 
+## Developer Quickstarts (Claude Code, OpenAI, LangChain, Python)
+
+Copy-pasteable quickstarts in [`examples/`](./examples/) wired directly to our live pay-per-event Apify Actors and streamable-HTTP MCP endpoint:
+
+- **Claude Code CLI (1-line MCP setup):** [`examples/claude_code_mcp.sh`](./examples/claude_code_mcp.sh) — Adds `document-to-markdown`, `career-site-jobs`, `sam-gov-federal-contracts-api`, `sec-form-8k-material-events-api`, and `cisa-kev-nvd-cve-vulnerabilities-api` via `claude mcp add --transport http`.
+- **LangChain PDF & Docs RAG:** [`examples/langchain_pdf_rag.py`](./examples/langchain_pdf_rag.py) — Streams OCR Markdown + heading-aware chunks from `vimplement/document-to-markdown` and `vimplement/website-to-llm-markdown-rag-crawler` into `langchain_core.documents.Document` objects.
+- **OpenAI Agents SDK (SEC + SecOps MCP):** [`examples/openai_agents_sec_secops.py`](./examples/openai_agents_sec_secops.py) — Connects `MCPServerStreamableHttp` to live SEC Form 8-K, SEC Form 4 insider buys, and CISA KEV ransomware feeds.
+- **Zero-Dependency Python GovCon Pipeline:** [`examples/govcon_tender_pipeline.py`](./examples/govcon_tender_pipeline.py) — Pure `urllib` delta pipeline (`onlyNew: true`) combining US SAM.gov solicitations and EU/Norway TED v3 tenders.
+
+Looking for compliance/sanctions API benchmarks or a turnkey production pipeline? See the **[Compliance & OFAC RegTech Suite](https://vimplement-tools.pages.dev/compliance-sanctions-regtech-api/)** or book a **[48h Done-For-You Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/)**.
+
+---
+
 ## 22 Importable n8n Workflow Templates (`n8n_workflows/`)
 
-Browse or copy online at **[vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/)**, or import any JSON file directly in n8n (**Workflows → Import from File**) and replace `YOUR_APIFY_TOKEN`:
+Browse or copy online at **[vimplement-tools.pages.dev/n8n-templates/](https://vimplement-tools.pages.dev/n8n-templates/)**, or import any JSON file directly in n8n (**Workflows → Import from File**). Templates `01–20` use your Apify token (`YOUR_APIFY_TOKEN`), while `21` and `22` call live zero-auth public endpoints out of the box:
 
 1. [`01_nordic_b2b_brreg_enrich_verify.json`](./n8n_workflows/01_nordic_b2b_brreg_enrich_verify.json) — Pulls Oslo software `AS` companies + CEOs from Brreg → enriches websites → verifies every email via DoH MX/SPF/DMARC (~`$0.20` per 20-company batch, verified in <10s).
 2. [`02_shopify_price_drop_monitor.json`](./n8n_workflows/02_shopify_price_drop_monitor.json) — Daily schedule monitoring competing Shopify DTC stores for in-stock discounted items (`onSaleOnly: true`).
@@ -95,8 +108,8 @@ Browse or copy online at **[vimplement-tools.pages.dev/n8n-templates/](https://v
 18. [`18_fda_drug_shortages_approvals_alerts.json`](./n8n_workflows/18_fda_drug_shortages_approvals_alerts.json) — Daily US FDA Drug Shortages & Drugs@FDA Approvals alert (`dataset: "shortages"`, `status: "Current"`, `onlyNew: true`, optional `query`, `dosageForm`, `maxRecords`) extracting `genericName`, `brandName`, `companyName`, `status`, `availability`, `shortageReason`, `dosageForm`, `packageNdc`, `applicationNumber`, `updateDate` & `sourceUrl` with ready-to-enable Slack Webhook, Discord Webhook, Email, and Google Sheets outputs.
 19. [`19_sec_form_8k_cyber_ma_alerts.json`](./n8n_workflows/19_sec_form_8k_cyber_ma_alerts.json) — Daily SEC EDGAR Form 8-K Material Events alert (`itemCodes: ["1.05", "5.02", "1.01"]`, `onlyNew: true`, optional `query`, `daysBack`, `maxFilings`) tracking Item 1.05 cyber breaches, Item 5.02 CEO/C-Suite changes & Item 1.01/2.01 M&A agreements with category-based Slack Webhook routing (Cyber / High-Risk, CEO / C-Suite, M&A Deals, General 8-K) plus Discord Webhook, Email, and Google Sheets outputs.
 20. [`20_cisa_kev_ransomware_cve_alerts.json`](./n8n_workflows/20_cisa_kev_ransomware_cve_alerts.json) — Daily CISA KEV Zero-Day & Ransomware CVE SecOps alert (`source: "kev"`, `onlyNew: true`, optional `query`, `ransomwareOnly`, `minSeverity`, `daysBack`, `maxRecords`) routing ransomware-confirmed KEVs to Urgent Slack, PagerDuty Events v2 & Urgent Email and standard CISA KEVs to SecOps Slack, while logging every alert to Google Sheets.
-21. [`21_openalex_funded_research_alerts.json`](./n8n_workflows/21_openalex_funded_research_alerts.json) — Daily OpenAlex funded research papers & grants alert (`hasGrantsOnly: true`, `onlyNew: true`, optional `query`, `countryCode`, `daysBack`, `openAccessOnly`, `sortBy`, `maxWorks`) routing high-impact grant breakthroughs to dedicated Slack R&D alerts and logging every paper, funder award ID, corresponding author, DOI & OA PDF to Google Sheets.
-22. [`22_ofac_sanctions_crypto_kyc_alerts.json`](./n8n_workflows/22_ofac_sanctions_crypto_kyc_alerts.json) — Daily US Treasury OFAC SDN & Non-SDN Consolidated sanctions monitor (`dataset: "both"`, `onlyNew: true`, `cryptoOnly: false`) plus real-time Webhook KYC/AML name & crypto wallet screening (`screenNames`, `screenWallets`, `minMatchScore: 0.82`) routing crypto/high-risk sanctions hits to Slack Compliance Alerts and logging every record to Google Sheets.
+21. [`21_openalex_funded_research_alerts.json`](./n8n_workflows/21_openalex_funded_research_alerts.json) — Daily zero-auth OpenAlex funded research papers & grants alert calling `https://api.openalex.org/works` directly (`awards.id:!null`, optional `query`, `countryCode`, `daysBack`, `openAccessOnly`, `sortBy`, `maxWorks`), routing high-impact grant breakthroughs to Slack R&D alerts and logging paper metadata, funder award IDs, corresponding authors, DOIs & OA PDFs to Google Sheets.
+22. [`22_ofac_sanctions_crypto_kyc_alerts.json`](./n8n_workflows/22_ofac_sanctions_crypto_kyc_alerts.json) — Daily zero-auth US Treasury OFAC SDN & crypto wallet monitor plus real-time Webhook KYC/AML name & wallet screening calling `https://vimplement-tools.pages.dev/api/ofac` directly (`q`, `program`, `crypto`, `limit`), routing exact wallet and high-risk sanctions hits to Slack Compliance Alerts and logging every verdict to Google Sheets.
 
 ## 22 Free Live Browser Checkers (`vimplement-tools.pages.dev`)
 1. [US Treasury OFAC Sanctions (SDN) & Crypto Wallet Screening Checker](https://vimplement-tools.pages.dev/ofac-sanctions-checker/)
