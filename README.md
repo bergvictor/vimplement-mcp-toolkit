@@ -1,5 +1,7 @@
 # vimplement MCP & n8n Zero-Proxy Data Toolkit
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bergvictor-vimplement-mcp-toolkit-c122220f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bergvictor-vimplement-mcp-toolkit-c122220f)
+
 [![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-20_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
 [![Apify Actors](https://img.shields.io/badge/Apify_Store-20_Actors_%241--%248%2F1k-0066ff)](https://apify.com/vimplement)
 [![MCP Registry](https://img.shields.io/badge/MCP-Streamable_HTTP_server.json-6d28d9)](./server.json)
