@@ -1,0 +1,272 @@
+{
+  "name": "Daily OFAC Sanctions, Crypto Wallet Monitor & KYC Screening Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily OFAC Sanctions, Crypto Wallet Monitor & KYC/AML Screening ($5/1k)\n**Setup (30 seconds):**\n1. Open **Config (Set Apify Token)** and replace `YOUR_APIFY_TOKEN` with your Apify token.\n2. **Branch A — Daily Delta Monitor (default):** Polls official US Treasury OFAC SDN + Non-SDN Consolidated lists (`dataset: \"both\"`, `cryptoOnly: false`, `onlyNew: true`) at `$0.005/record` (zero proxies, zero API key — vs `$500-$3,000+/mo` Chainalysis / Dow Jones / ComplyAdvantage).\n3. **Branch B — Real-Time Webhook KYC/AML Screening:** POST `{\"screenNames\": [\"Lazarus Group\"], \"screenWallets\": [\"0x098B716B8Aaf21512996dC57EB0615e2383E2f96\"]}` to `/ofac-kyc-screen` (set your Apify token in **Screen KYC Names & Wallets** header) for fuzzy name + exact wallet verdicts.\n4. Enable **Slack: Urgent Crypto & KYC Compliance**, **Slack: OFAC Compliance Feed**, and/or **Append to Google Sheets**.\n\nActor: [US Treasury OFAC Sanctions, SDN & Crypto Wallet Screening API](https://apify.com/vimplement/ofac-sanctions-sdn-compliance-api) · Free checker: [vimplement-tools.pages.dev/ofac-sanctions-checker](https://vimplement-tools.pages.dev/ofac-sanctions-checker/)",
+        "height": 300,
+        "width": 780,
+        "color": 5
+      },
+      "id": "note-setup",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 20]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "daily-trigger",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 380]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "tok", "name": "apifyToken", "value": "YOUR_APIFY_TOKEN", "type": "string" },
+            { "id": "ds", "name": "dataset", "value": "both", "type": "string" },
+            { "id": "qry", "name": "query", "value": "", "type": "string" },
+            { "id": "prog", "name": "program", "value": "", "type": "string" },
+            { "id": "cryp", "name": "cryptoOnly", "value": false, "type": "boolean" },
+            { "id": "maxr", "name": "maxRecords", "value": 50, "type": "number" },
+            { "id": "slk-urg", "name": "slackUrgentWebhookUrl", "value": "YOUR_SLACK_COMPLIANCE_URGENT_WEBHOOK_URL", "type": "string" },
+            { "id": "slk-feed", "name": "slackFeedWebhookUrl", "value": "YOUR_SLACK_OFAC_FEED_WEBHOOK_URL", "type": "string" }
+          ]
+        }
+      },
+      "id": "set-config",
+      "name": "Config (Set Apify Token)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [420, 380]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vimplement~ofac-sanctions-sdn-compliance-api/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $('Config (Set Apify Token)').first().json.apifyToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: 'search', dataset: String($json.dataset || 'both').trim().toLowerCase(), query: String($json.query || '').trim(), program: String($json.program || '').trim().toUpperCase(), cryptoOnly: $json.cryptoOnly === true, maxRecords: Number($json.maxRecords) || 50, onlyNew: true }) }}"
+      },
+      "id": "ofac-monitor-fetch",
+      "name": "Fetch New OFAC SDN Designations ($5/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 380]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ofac-kyc-screen",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "kyc-webhook",
+      "name": "Webhook: KYC & Wallet Screen (Optional)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [420, 620]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vimplement~ofac-sanctions-sdn-compliance-api/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: 'screen', dataset: String($json.body?.dataset || 'both'), screenNames: Array.isArray($json.body?.screenNames) ? $json.body.screenNames : [], screenWallets: Array.isArray($json.body?.screenWallets) ? $json.body.screenWallets : [], minMatchScore: Number($json.body?.minMatchScore) || 0.82, maxRecords: Number($json.body?.maxRecords) || 50 }) }}"
+      },
+      "id": "ofac-kyc-screen",
+      "name": "Screen KYC Names & Crypto Wallets ($5/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 620]
+    },
+    {
+      "parameters": {
+        "jsCode": "const HIGH_RISK_PROGS = /(CYBER2|CYBER4|DPRK|RUSSIA-EO14024|SDGT)/i;\nreturn items\n  .filter(i => i.json && (i.json.entNum || i.json.name || i.json.inputQuery))\n  .map(i => {\n    const r = i.json;\n    const isVerdict = r.recordType === 'screening_verdict' || typeof r.matched === 'boolean';\n    const ent = r.matchedEntity || r;\n    const entNum = String(r.entNum || ent.entNum || '');\n    const name = String(r.name || ent.name || '').trim();\n    const sdnType = String(r.sdnType || ent.sdnType || 'entity');\n    const sourceList = String(r.sourceList || ent.sourceList || 'SDN');\n    const programs = Array.isArray(r.programs) && r.programs.length\n      ? r.programs.map(String)\n      : (Array.isArray(ent.programs) ? ent.programs.map(String) : []);\n    const cryptoList = Array.isArray(ent.cryptoAddresses)\n      ? ent.cryptoAddresses\n      : (Array.isArray(r.cryptoAddresses) ? r.cryptoAddresses : []);\n    const cryptoFormatted = cryptoList.map(c => `${c.currency}:${c.address}`);\n    const cryptoCount = Number(r.cryptoAddressCount ?? cryptoList.length) || 0;\n    const ofacSearchUrl = String(r.ofacSearchUrl || ent.ofacSearchUrl || (entNum ? `https://sanctionssearch.ofac.treas.gov/Details.aspx?id=${entNum}` : ''));\n    const remarks = String(ent.remarks || r.remarks || '').slice(0, 260);\n    const matched = isVerdict ? r.matched === true : true;\n    const matchScore = isVerdict ? Number(r.matchScore || 0) : 1.0;\n    const matchedOn = String(r.matchedOn || '');\n    const inputQuery = String(r.inputQuery || '');\n    const highRiskProgram = programs.some(p => HIGH_RISK_PROGS.test(p));\n    let alertTier = 'standard';\n    if (isVerdict) {\n      alertTier = matched ? 'urgent' : 'clear';\n    } else if (cryptoCount > 0 || highRiskProgram) {\n      alertTier = 'urgent';\n    }\n    const tag = isVerdict\n      ? (matched ? `KYC SANCTIONS HIT (${Math.round(matchScore * 100)}%)` : 'KYC CLEAR')\n      : (cryptoCount > 0 ? `NEW OFAC CRYPTO DESIGNATION (${cryptoCount} wallets)` : 'NEW OFAC SDN DESIGNATION');\n    const slackText = [\n      `*[OFAC · ${tag}]* *${name || inputQuery || 'Unknown Entity'}*${entNum ? ` (OFAC #${entNum})` : ''}`,\n      isVerdict ? `Input: ${inputQuery} | Match: *${matched ? 'SANCTIONED' : 'CLEAR'}*${matchedOn ? ` via ${matchedOn}` : ''}` : `List: *${sourceList}* | Type: *${sdnType}*`,\n      programs.length ? `Programs: *${programs.join(', ')}*` : '',\n      cryptoFormatted.length ? `Wallets: ${cryptoFormatted.slice(0, 4).join(' ; ')}` : '',\n      remarks ? remarks : '',\n      ofacSearchUrl ? `OFAC Record: ${ofacSearchUrl}` : ''\n    ].filter(Boolean).join('\\n');\n    return {\n      json: {\n        alertTier,\n        recordType: isVerdict ? 'screening_verdict' : 'ofac_entity',\n        matched,\n        matchScore,\n        inputQuery,\n        matchedOn,\n        entNum,\n        name,\n        sdnType,\n        sourceList,\n        programs: programs.join('; '),\n        cryptoAddressCount: cryptoCount,\n        cryptoAddresses: cryptoFormatted.slice(0, 8).join('; '),\n        remarks,\n        ofacSearchUrl,\n        slackText\n      }\n    };\n  });"
+      },
+      "id": "format-route",
+      "name": "Format & Classify OFAC Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [960, 480]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.alertTier }}",
+                    "rightValue": "urgent",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Urgent Crypto / KYC Hit"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.alertTier }}",
+                    "rightValue": "standard",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Standard SDN Update"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "route-tier",
+      "name": "Route Urgent Crypto & KYC Hits",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [1240, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config (Set Apify Token)').isExecuted ? $('Config (Set Apify Token)').first().json.slackUrgentWebhookUrl : 'YOUR_SLACK_COMPLIANCE_URGENT_WEBHOOK_URL' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.slackText }) }}"
+      },
+      "id": "slack-urgent",
+      "name": "Slack: Urgent Crypto & KYC Alerts (Enable)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1540, 200],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config (Set Apify Token)').isExecuted ? $('Config (Set Apify Token)').first().json.slackFeedWebhookUrl : 'YOUR_SLACK_OFAC_FEED_WEBHOOK_URL' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.slackText }) }}"
+      },
+      "id": "slack-feed",
+      "name": "Slack: Daily OFAC Compliance Feed (Enable)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1540, 400],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "OFAC_Sanctions_Compliance_Log",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        }
+      },
+      "id": "sheets-append",
+      "name": "Append to Google Sheets (Enable)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1240, 620],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [[{ "node": "Config (Set Apify Token)", "type": "main", "index": 0 }]]
+    },
+    "Config (Set Apify Token)": {
+      "main": [[{ "node": "Fetch New OFAC SDN Designations ($5/1k)", "type": "main", "index": 0 }]]
+    },
+    "Fetch New OFAC SDN Designations ($5/1k)": {
+      "main": [[{ "node": "Format & Classify OFAC Alert", "type": "main", "index": 0 }]]
+    },
+    "Webhook: KYC & Wallet Screen (Optional)": {
+      "main": [[{ "node": "Screen KYC Names & Crypto Wallets ($5/1k)", "type": "main", "index": 0 }]]
+    },
+    "Screen KYC Names & Crypto Wallets ($5/1k)": {
+      "main": [[{ "node": "Format & Classify OFAC Alert", "type": "main", "index": 0 }]]
+    },
+    "Format & Classify OFAC Alert": {
+      "main": [[
+        { "node": "Route Urgent Crypto & KYC Hits", "type": "main", "index": 0 },
+        { "node": "Append to Google Sheets (Enable)", "type": "main", "index": 0 }
+      ]]
+    },
+    "Route Urgent Crypto & KYC Hits": {
+      "main": [
+        [
+          { "node": "Slack: Urgent Crypto & KYC Alerts (Enable)", "type": "main", "index": 0 },
+          { "node": "Slack: Daily OFAC Compliance Feed (Enable)", "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Slack: Daily OFAC Compliance Feed (Enable)", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  }
+}
