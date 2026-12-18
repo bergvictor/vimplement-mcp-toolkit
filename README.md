@@ -1,22 +1,40 @@
 # vimplement MCP & n8n Zero-Proxy Data Toolkit
 
 [![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-22_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
+[![Standalone MCP Servers](https://img.shields.io/badge/Zero--Key_MIT_MCP-9_stdio_Servers-16a34a)](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
 [![Apify Store](https://img.shields.io/badge/Apify_Store-22_Live_APIs_%241--%248%2F1k-0066ff)](https://apify.com/vimplement)
-[![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-v1.22.0-6d28d9)](https://registry.modelcontextprotocol.io/v0/servers?search=vimplement)
+[![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-10%2F10_Active_v1.22.0-6d28d9)](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/bergvictor/vimplement-mcp-toolkit)
-[![n8n Workflows](https://img.shields.io/badge/n8n-22_JSON_Templates-ea4b71)](./n8n_workflows)
+[![n8n Workflows](https://img.shields.io/badge/n8n-22_MIT_JSON_Templates-ea4b71)](./n8n_workflows)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155)](./LICENSE)
 
-Production **zero-proxy, pay-per-event APIs and Model Context Protocol (MCP) tools** built for **Claude Desktop**, **Cursor**, **VS Code**, **Windsurf**, **n8n**, **Make**, **Clay**, and autonomous AI agents.
+Production **zero-proxy APIs, Model Context Protocol (MCP) servers, and MIT n8n workflows** built for **Claude Desktop**, **Cursor**, **VS Code**, **Windsurf**, **n8n**, **Make**, **Clay**, and autonomous agents — no monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
-No monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
+> ### Start Here (30 Seconds)
+> - **22 Free Live Browser Tools** (zero signup): [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) · **NEW:** [Interactive `llms.txt` & `robots.txt` Generator](https://vimplement-tools.pages.dev/guides/llms-txt-generator/)
+> - **9 Standalone Zero-Key MIT `stdio` MCP Servers** (see table below) + **10/10 active listings** on the [Official Global MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
+> - **22 Hosted Apify PPE Actors (`$1–$8/1k`):** [apify.com/vimplement](https://apify.com/vimplement) · [MCP Config Generator](https://vimplement-tools.pages.dev/mcp-server/)
+> - **22 MIT n8n Workflows:** [Browse & Copy Online](https://vimplement-tools.pages.dev/n8n-templates/) · [`./n8n_workflows`](./n8n_workflows)
+> - **`$299` Done-For-You 48-Hour Setup (`$0` retainer):** [vimplement-tools.pages.dev/dfy-setup/](https://vimplement-tools.pages.dev/dfy-setup/)
+> - *Paid-social or DTC marketer?* Turn existing product photos into 9x16 vertical test ads in 48h at [specads.pages.dev](https://specads.pages.dev).
 
-> ### 30-Second Quick-Start Links
-> - **Try 22 Free Zero-Signup Checkers Live:** https://vimplement-tools.pages.dev
-> - **Generate Exact MCP Config (Claude / Cursor / VS Code / Windsurf / n8n):** https://vimplement-tools.pages.dev/mcp-server/
-> - **Copy/Download 22 Importable n8n Workflows:** https://vimplement-tools.pages.dev/n8n-templates/
-> - **Pricing Comparisons vs `$500–$2,000/mo` SaaS:** [SEC EDGAR Suite](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/) · [US & EU GovCon Suite](https://vimplement-tools.pages.dev/govcon-tenders-api/) · [SecOps CISA/8-K Suite](https://vimplement-tools.pages.dev/secops-cyber-threat-api/) · [Pharma & FDA Suite](https://vimplement-tools.pages.dev/pharma-biotech-fda-api/) · [Compliance & OFAC RegTech Suite](https://vimplement-tools.pages.dev/compliance-sanctions-regtech-api/)
-> - **Need a custom pipeline wired in 48h (`$299` Flat, `$0` Retainer)?** https://vimplement-tools.pages.dev/dfy-setup/
+## 9 Standalone Zero-Key MIT `stdio` MCP Servers (10/10 Registry Active)
+
+All 9 run locally over `stdio` with zero API keys (plus this `vimplement-mcp-toolkit` HTTP suite = **10/10 active** on [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)):
+
+| Server | Public Sources & Scope | GitHub Repo | Official Registry ID |
+|---|---|---|---|
+| **secops** | CISA KEV, NVD CVE 2.0, SEC 8-K 1.05, OFAC SDN/crypto | [secops-mcp-server](https://github.com/bergvictor/secops-mcp-server) | `io.github.bergvictor/secops-mcp-server` |
+| **sec-edgar** | SEC Form 4 insider trades, 13F holdings, 8-K, Form D | [sec-edgar-mcp-server](https://github.com/bergvictor/sec-edgar-mcp-server) | `io.github.bergvictor/sec-edgar-mcp-server` |
+| **govcon** | SAM.gov, USASpending awards, EU/NO TED, Federal Register | [govcon-mcp-server](https://github.com/bergvictor/govcon-mcp-server) | `io.github.bergvictor/govcon-mcp-server` |
+| **biotech-fda** | ClinicalTrials.gov v2, OpenFDA shortages, 510(k) & recalls | [biotech-fda-mcp-server](https://github.com/bergvictor/biotech-fda-mcp-server) | `io.github.bergvictor/biotech-fda-mcp-server` |
+| **ats-jobs** | Greenhouse, Lever, Ashby, SmartRecruiters & Recruitee | [ats-jobs-mcp-server](https://github.com/bergvictor/ats-jobs-mcp-server) | `io.github.bergvictor/ats-jobs-mcp-server` |
+| **prediction-markets** | Live Kalshi & Polymarket odds, spreads, volume & liquidity | [prediction-markets-mcp-server](https://github.com/bergvictor/prediction-markets-mcp-server) | `io.github.bergvictor/prediction-markets-mcp-server` |
+| **shopify-storefront** | Public Shopify product catalogs, prices, discounts & stock | [shopify-storefront-mcp-server](https://github.com/bergvictor/shopify-storefront-mcp-server) | `io.github.bergvictor/shopify-storefront-mcp-server` |
+| **podcast-rss** | Apple Podcasts & RSS feeds, host emails, episodes & captions | [podcast-rss-mcp-server](https://github.com/bergvictor/podcast-rss-mcp-server) | `io.github.bergvictor/podcast-rss-mcp-server` |
+| **ai-search-geo** | `robots.txt` crawler rules, `llms.txt`, sitemaps & Schema.org | [ai-search-geo-mcp-server](https://github.com/bergvictor/ai-search-geo-mcp-server) | `io.github.bergvictor/ai-search-geo-mcp-server` |
+
+**Pricing Comparisons vs `$500–$2,000/mo` SaaS:** [SEC EDGAR](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/) · [US & EU GovCon](https://vimplement-tools.pages.dev/govcon-tenders-api/) · [SecOps CISA/8-K](https://vimplement-tools.pages.dev/secops-cyber-threat-api/) · [Pharma & FDA](https://vimplement-tools.pages.dev/pharma-biotech-fda-api/) · [Compliance & OFAC](https://vimplement-tools.pages.dev/compliance-sanctions-regtech-api/)
 
 ---
 
