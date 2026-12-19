@@ -12,6 +12,7 @@ Production **zero-proxy APIs, Model Context Protocol (MCP) servers, and MIT n8n 
 
 > ### Start Here (30 Seconds)
 > - **22 Free Live Browser Tools** (zero signup): [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) · **NEW:** [Interactive `llms.txt` & `robots.txt` Generator](https://vimplement-tools.pages.dev/guides/llms-txt-generator/)
+> - **StoreWatch (Shopify Monitor):** [storewatch-app.pages.dev](https://storewatch-app.pages.dev) — live multi-currency Shopify competitor price, discount & stockout monitor (2 stores free)
 > - **9 Standalone Zero-Key MIT `stdio` MCP Servers** (see table below) + **10/10 active listings** on the [Official Global MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
 > - **22 Hosted Apify PPE Actors (`$1–$8/1k`):** [apify.com/vimplement](https://apify.com/vimplement) · [MCP Config Generator](https://vimplement-tools.pages.dev/mcp-server/)
 > - **22 MIT n8n Workflows:** [Browse & Copy Online](https://vimplement-tools.pages.dev/n8n-templates/) · [`./n8n_workflows`](./n8n_workflows)
@@ -147,7 +148,7 @@ Browse or copy online at **[vimplement-tools.pages.dev/n8n-templates/](https://v
 15. [SAM.gov Federal Contracts & Contracting Officers](https://vimplement-tools.pages.dev/sam-gov-contracts/)
 16. [Kalshi vs Polymarket Live Odds Comparator](https://vimplement-tools.pages.dev/prediction-markets/)
 17. [Norway Brreg Company & CEO Lookup](https://vimplement-tools.pages.dev/norway-brreg-lookup/)
-18. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/)
+18. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/) · [StoreWatch](https://storewatch-app.pages.dev)
 19. [B2B Email MX, SPF, DMARC & Gateway Checker](https://vimplement-tools.pages.dev/email-mx-checker/)
 20. [Podcast Host Email & RSS Inspector](https://vimplement-tools.pages.dev/podcast-email-finder/)
 21. [AI Search (GEO) & `/llms.txt` Checker](https://vimplement-tools.pages.dev/ai-search-checker/)
