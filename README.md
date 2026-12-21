@@ -10,9 +10,10 @@
 
 Production **zero-proxy APIs, Model Context Protocol (MCP) servers, and MIT n8n workflows** built for **Claude Desktop**, **Cursor**, **VS Code**, **Windsurf**, **n8n**, **Make**, **Clay**, and autonomous agents — no monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
-> ### Start Here (30 Seconds)
-> - **22 Free Live Browser Tools** (zero signup): [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) · **NEW:** [Interactive `llms.txt` & `robots.txt` Generator](https://vimplement-tools.pages.dev/guides/llms-txt-generator/)
-> - **StoreWatch (Shopify Monitor):** [storewatch-app.pages.dev](https://storewatch-app.pages.dev) — live multi-currency Shopify competitor price, discount & stockout monitor (2 stores free)
+> ### Start Here & Live Products (30 Seconds)
+> - **22 Free Live Browser Tools** (zero signup): [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) · [Technical Guides](https://vimplement-tools.pages.dev/guides/) · [Interactive `llms.txt` & `robots.txt` Generator](https://vimplement-tools.pages.dev/guides/llms-txt-generator/)
+> - **StoreWatch (Shopify Monitor):** [storewatch-app.pages.dev](https://storewatch-app.pages.dev) · [Chrome Extension](https://storewatch-app.pages.dev/chrome-extension/) — live multi-currency Shopify competitor price, discount & stockout monitor (2 stores free) + 1-click tab inspector
+> - **Norway EHF 3.0 & ELMA 2027 Kit (`790 kr`):** [vimplement.no/ehf](https://www.vimplement.no/ehf) — free bulk ELMA/Peppol lookup + self-serve Fiken, Conta, Tripletex & PowerOffice kit for Norway's mandatory B2B EHF 3.0 law effective Jan 1, 2027
 > - **9 Standalone Zero-Key MIT `stdio` MCP Servers** (see table below) + **10/10 active listings** on the [Official Global MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
 > - **22 Hosted Apify PPE Actors (`$1–$8/1k`):** [apify.com/vimplement](https://apify.com/vimplement) · [MCP Config Generator](https://vimplement-tools.pages.dev/mcp-server/)
 > - **22 MIT n8n Workflows:** [Browse & Copy Online](https://vimplement-tools.pages.dev/n8n-templates/) · [`./n8n_workflows`](./n8n_workflows)
@@ -63,8 +64,8 @@ Try 22 live zero-signup browser checkers first at **[vimplement-tools.pages.dev]
 | **B2B Email MX, SPF, DMARC & Provider Verifier** | Live DNS-over-HTTPS MX/SPF/DMARC, typos, disposables, Nordic/EU role accounts & Google/M365/Proofpoint/Mimecast detection | ~0.8s | `$3 / 1k` | [Try Free](https://vimplement-tools.pages.dev/email-mx-checker/) | [Open Actor](https://apify.com/vimplement/b2b-email-mx-smtp-deliverability-verifier) |
 | **AI Search (GEO) & `llms.txt` Readiness Auditor** | Audits `robots.txt` for 10 AI bots (`GPTBot`, `ClaudeBot`, `PerplexityBot`), `/llms.txt`, `sitemap.xml`, Schema.org & 0–100 GEO score | ~1.5s | `$5 / 1k` | [Try Free](https://vimplement-tools.pages.dev/ai-search-checker/) | [Open Actor](https://apify.com/vimplement/ai-search-geo-llms-txt-readiness-auditor) |
 | **Website & Docs to LLM Markdown RAG Crawler** | Zero-browser `llms.txt` + `sitemap.xml` + BFS crawler outputting YAML Markdown & token-budgeted RAG chunks | ~2.1s | `$2 / 1k` | [Try Free](https://vimplement-tools.pages.dev/llm-markdown-converter/) | [Open Actor](https://apify.com/vimplement/website-to-llm-markdown-rag-crawler) |
-| **Shopify Store Product, Price & Stock Scraper** | Storefront JSON catalog, live pricing, compare-at discount %, SKUs, variant availability & on-sale filter | ~2.5s | `$1 / 1k` | [Try Free](https://vimplement-tools.pages.dev/shopify-inspector/) | [Open Actor](https://apify.com/vimplement/shopify-store-product-catalog-monitor) |
-| **Norway Brreg B2B Company & CEO Registry** | Official `data.brreg.no` companies (SN2025 NACE, Oslo/municipality, new startups) + CEO (`Daglig leder`) & Board Chair from `/roller` | ~3.0s | `$5 / 1k` | [Try Free](https://vimplement-tools.pages.dev/norway-brreg-lookup/) | [Open Actor](https://apify.com/vimplement/norway-brreg-company-lead-registry-scraper) |
+| **Shopify Store Product, Price & Stock Scraper** | Storefront JSON catalog, live pricing, compare-at discount %, SKUs, variant availability & on-sale filter (hosted monitor: [StoreWatch](https://storewatch-app.pages.dev) · [Chrome Extension](https://storewatch-app.pages.dev/chrome-extension/)) | ~2.5s | `$1 / 1k` | [Try Free](https://vimplement-tools.pages.dev/shopify-inspector/) | [Open Actor](https://apify.com/vimplement/shopify-store-product-catalog-monitor) |
+| **Norway Brreg B2B Company & CEO Registry** | Official `data.brreg.no` companies (SN2025 NACE, Oslo/municipality, new startups) + CEO (`Daglig leder`) & Board Chair from `/roller` (mandatory B2B EHF 3.0 effective Jan 1, 2027: free ELMA lookup + `790 kr` self-serve Fiken/Conta/Tripletex/PowerOffice kit at [vimplement.no/ehf](https://www.vimplement.no/ehf)) | ~3.0s | `$5 / 1k` | [Try Free](https://vimplement-tools.pages.dev/norway-brreg-lookup/) | [Open Actor](https://apify.com/vimplement/norway-brreg-company-lead-registry-scraper) |
 | **PDF & Document to Markdown** | PDFs, scanned OCR pages, DOCX, PPTX, XLSX & HTML to clean Markdown tables & RAG chunks | ~4.6s | `$4 / 1k` | [Live Hub](https://vimplement-tools.pages.dev) | [Open Actor](https://apify.com/vimplement/document-to-markdown) |
 | **Career Site & ATS Jobs Scraper API** | Direct official ATS APIs across 19 platforms (Workday, Greenhouse, Lever, Ashby, Teamtailor, Jobylon & more) | ~4.0s | `$2 / 1k` | [Try Free](https://vimplement-tools.pages.dev/ats-job-checker/) | [Open Actor](https://apify.com/vimplement/career-site-jobs) |
 
@@ -99,7 +100,17 @@ Copy-pasteable quickstarts in [`examples/`](./examples/) wired directly to our l
 - **OpenAI Agents SDK (SEC + SecOps MCP):** [`examples/openai_agents_sec_secops.py`](./examples/openai_agents_sec_secops.py) — Connects `MCPServerStreamableHttp` to live SEC Form 8-K, SEC Form 4 insider buys, and CISA KEV ransomware feeds.
 - **Zero-Dependency Python GovCon Pipeline:** [`examples/govcon_tender_pipeline.py`](./examples/govcon_tender_pipeline.py) — Pure `urllib` delta pipeline (`onlyNew: true`) combining US SAM.gov solicitations and EU/Norway TED v3 tenders.
 
-Looking for compliance/sanctions API benchmarks or a turnkey production pipeline? See the **[Compliance & OFAC RegTech Suite](https://vimplement-tools.pages.dev/compliance-sanctions-regtech-api/)** or book a **[48h Done-For-You Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/)**.
+Looking for compliance/sanctions API benchmarks or a turnkey production pipeline? See the **[Compliance & OFAC RegTech Suite](https://vimplement-tools.pages.dev/compliance-sanctions-regtech-api/)** or request a **[48h Done-For-You Setup (`$299` flat)](https://vimplement-tools.pages.dev/dfy-setup/)**.
+
+---
+
+## Latest Technical Guides (`vimplement-tools.pages.dev/guides/`)
+
+Production implementation guides and checklists (browse the full library at **[vimplement-tools.pages.dev/guides/](https://vimplement-tools.pages.dev/guides/)**):
+
+- **#14 — [Shopify Competitor Price, Discount & Stockout Monitor in Python & n8n (2026)](https://vimplement-tools.pages.dev/guides/shopify-competitor-price-stock-monitor-python-n8n/):** Zero-proxy storefront JSON polling, delta price/stockout alerts, and hosted tracking via [StoreWatch](https://storewatch-app.pages.dev) + [Chrome Extension](https://storewatch-app.pages.dev/chrome-extension/).
+- **#15 — [AI Search (GEO) & `/llms.txt` Technical Audit Checklist (2026)](https://vimplement-tools.pages.dev/guides/ai-search-geo-llms-txt-audit-checklist-2026/):** `robots.txt` crawler rules (`GPTBot`, `ClaudeBot`, `PerplexityBot`), `/llms.txt` structure, Schema.org validation, and automated readiness scoring.
+- **#16 — [Norway EHF 3.0 & ELMA 2027 Mandate Guide: Bulk Peppol Lookup & Accounting Migration](https://vimplement-tools.pages.dev/guides/norway-ehf-2027-elma-peppol-lookup-guide/):** Mandatory Jan 1, 2027 Norwegian B2B EHF 3.0 compliance, bulk ELMA/Peppol verification, and self-serve Fiken, Conta, Tripletex & PowerOffice setup ([`vimplement.no/ehf`](https://www.vimplement.no/ehf)).
 
 ---
 
@@ -147,8 +158,8 @@ Browse or copy online at **[vimplement-tools.pages.dev/n8n-templates/](https://v
 14. [SEC Form D Startup Funding & Founder Phone Finder](https://vimplement-tools.pages.dev/sec-form-d-lookup/)
 15. [SAM.gov Federal Contracts & Contracting Officers](https://vimplement-tools.pages.dev/sam-gov-contracts/)
 16. [Kalshi vs Polymarket Live Odds Comparator](https://vimplement-tools.pages.dev/prediction-markets/)
-17. [Norway Brreg Company & CEO Lookup](https://vimplement-tools.pages.dev/norway-brreg-lookup/)
-18. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/) · [StoreWatch](https://storewatch-app.pages.dev)
+17. [Norway Brreg Company & CEO Lookup](https://vimplement-tools.pages.dev/norway-brreg-lookup/) · [Norway EHF 3.0 & ELMA 2027 Lookup + 790 kr Kit](https://www.vimplement.no/ehf)
+18. [Shopify Product, Discount & Stock Inspector](https://vimplement-tools.pages.dev/shopify-inspector/) · [StoreWatch](https://storewatch-app.pages.dev) · [Chrome Extension](https://storewatch-app.pages.dev/chrome-extension/)
 19. [B2B Email MX, SPF, DMARC & Gateway Checker](https://vimplement-tools.pages.dev/email-mx-checker/)
 20. [Podcast Host Email & RSS Inspector](https://vimplement-tools.pages.dev/podcast-email-finder/)
 21. [AI Search (GEO) & `/llms.txt` Checker](https://vimplement-tools.pages.dev/ai-search-checker/)
