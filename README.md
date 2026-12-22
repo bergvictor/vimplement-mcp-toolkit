@@ -1,6 +1,7 @@
 # vimplement MCP & n8n Zero-Proxy Data Toolkit
 
 [![Live Browser Tools](https://img.shields.io/badge/Live_Browser_Tools-22_Free_Checkers-0f766e)](https://vimplement-tools.pages.dev)
+[![Technical Guides](https://img.shields.io/badge/Technical_Guides-19_Tutorials_%26_Calculators-0284c7)](https://vimplement-tools.pages.dev/guides/)
 [![Standalone MCP Servers](https://img.shields.io/badge/Zero--Key_MIT_MCP-9_stdio_Servers-16a34a)](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
 [![Apify Store](https://img.shields.io/badge/Apify_Store-22_Live_APIs_%241--%248%2F1k-0066ff)](https://apify.com/vimplement)
 [![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-10%2F10_Active_v1.22.0-6d28d9)](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
@@ -11,14 +12,27 @@
 Production **zero-proxy APIs, Model Context Protocol (MCP) servers, and MIT n8n workflows** built for **Claude Desktop**, **Cursor**, **VS Code**, **Windsurf**, **n8n**, **Make**, **Clay**, and autonomous agents — no monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
 > ### Start Here & Live Products (30 Seconds)
-> - **22 Free Live Browser Tools** (zero signup): [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) · [Technical Guides](https://vimplement-tools.pages.dev/guides/) · [Interactive `llms.txt` & `robots.txt` Generator](https://vimplement-tools.pages.dev/guides/llms-txt-generator/)
+> - **22 Free Live Browser Tools** (zero signup): [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) · [All 19 Technical Guides](https://vimplement-tools.pages.dev/guides/) · [Interactive `llms.txt` & `robots.txt` Generator](https://vimplement-tools.pages.dev/guides/llms-txt-generator/)
 > - **StoreWatch (Shopify Monitor):** [storewatch-app.pages.dev](https://storewatch-app.pages.dev) · [Chrome Extension](https://storewatch-app.pages.dev/chrome-extension/) — live multi-currency Shopify competitor price, discount & stockout monitor (2 stores free) + 1-click tab inspector
 > - **Norway EHF 3.0 & ELMA 2027 Kit (`790 kr`):** [vimplement.no/ehf](https://www.vimplement.no/ehf) — free bulk ELMA/Peppol lookup + self-serve Fiken, Conta, Tripletex & PowerOffice kit for Norway's mandatory B2B EHF 3.0 law effective Jan 1, 2027
 > - **9 Standalone Zero-Key MIT `stdio` MCP Servers** (see table below) + **10/10 active listings** on the [Official Global MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
-> - **22 Hosted Apify PPE Actors (`$1–$8/1k`):** [apify.com/vimplement](https://apify.com/vimplement) · [MCP Config Generator](https://vimplement-tools.pages.dev/mcp-server/)
+> - **22 Hosted Apify PPE Actors (`$1–$8/1k`, `$5/mo` free tier):** [apify.com/vimplement](https://apify.com/vimplement) · [MCP Config Generator](https://vimplement-tools.pages.dev/mcp-server/)
 > - **22 MIT n8n Workflows:** [Browse & Copy Online](https://vimplement-tools.pages.dev/n8n-templates/) · [`./n8n_workflows`](./n8n_workflows)
 > - **`$299` Done-For-You 48-Hour Setup (`$0` retainer):** [vimplement-tools.pages.dev/dfy-setup/](https://vimplement-tools.pages.dev/dfy-setup/)
 > - *Paid-social or DTC marketer?* Turn existing product photos into 9x16 vertical test ads in 48h at [specads.pages.dev](https://specads.pages.dev).
+
+## Free Local MCP vs Hosted Cloud APIs vs `$299` Turnkey Setup
+
+Start free locally in Claude or Cursor, then move to hosted cloud or a 48-hour turnkey pipeline the moment you need scheduling, deduplication, bulk exports, or webhook alerts:
+
+| Capability | Free Local `stdio` MCP (9 MIT Repos) | Hosted Apify Cloud PPE (22 Live Actors) | `$299` Done-For-You 48h Setup |
+|---|---|---|---|
+| **Best For** | Interactive chat lookups in Claude Desktop / Cursor / Claude Code | Recurring cron alerts, bulk CSV/JSON datasets, n8n/Make/Clay & HTTP MCP | Teams wanting production Slack, Teams, PagerDuty, HubSpot, or n8n wired fast |
+| **Pricing** | **`$0`** (MIT open source, zero keys) | **`$1–$8 / 1,000` records** (`$5/mo` Apify free credit, `$0` idle, failed/filtered = `$0`) | **`$299` flat** (`$0` monthly retainer, 48h async delivery, no calls) |
+| **Scheduled Cron + `onlyNew` Dedup** | Manual session only (no state store) | **Built-in Apify Schedules + persistent `onlyNew` KV deduplication** | **Configured, filtered & live-tested end-to-end** |
+| **Scale & Export Format** | Clamped to `1–50` items/call in chat context | **Thousands of rows -> CSV, Excel, JSON, REST sync & webhooks** | **Routed straight into Slack, Discord, PagerDuty, Sheets, CRM, or n8n** |
+| **Rate-Limit & Upstream Handling** | Local IP; DIY retries on NVD/SEC/Shopify `429`/`503` | **Managed retries/backoff, NVD 119-day clamping, XML parsing & KEV joins** | **Includes custom filter tuning + alert routing + handoff docs** |
+| **Start Now** | [Pick a Free `stdio` Server ↓](#9-standalone-zero-key-mit-stdio-mcp-servers-1010-registry-active) | [Browse 22 Actors](https://apify.com/vimplement) · [Generate HTTP MCP Config](https://vimplement-tools.pages.dev/mcp-server/) | [Scope `$299` 48h Setup](https://vimplement-tools.pages.dev/dfy-setup/) |
 
 ## 9 Standalone Zero-Key MIT `stdio` MCP Servers (10/10 Registry Active)
 
@@ -104,13 +118,34 @@ Looking for compliance/sanctions API benchmarks or a turnkey production pipeline
 
 ---
 
-## Latest Technical Guides (`vimplement-tools.pages.dev/guides/`)
+## All 19 Technical Guides & Interactive Calculators (`vimplement-tools.pages.dev/guides/`)
 
-Production implementation guides and checklists (browse the full library at **[vimplement-tools.pages.dev/guides/](https://vimplement-tools.pages.dev/guides/)**):
+Live-tested stdlib Python 3 tutorials, FastAPI webhooks, n8n alert recipes, MCP quickstarts, and interactive calculators (browse with category filters at **[vimplement-tools.pages.dev/guides/](https://vimplement-tools.pages.dev/guides/)**):
 
-- **#14 — [Shopify Competitor Price, Discount & Stockout Monitor in Python & n8n (2026)](https://vimplement-tools.pages.dev/guides/shopify-competitor-price-stock-monitor-python-n8n/):** Zero-proxy storefront JSON polling, delta price/stockout alerts, and hosted tracking via [StoreWatch](https://storewatch-app.pages.dev) + [Chrome Extension](https://storewatch-app.pages.dev/chrome-extension/).
-- **#15 — [AI Search (GEO) & `/llms.txt` Technical Audit Checklist (2026)](https://vimplement-tools.pages.dev/guides/ai-search-geo-llms-txt-audit-checklist-2026/):** `robots.txt` crawler rules (`GPTBot`, `ClaudeBot`, `PerplexityBot`), `/llms.txt` structure, Schema.org validation, and automated readiness scoring.
-- **#16 — [Norway EHF 3.0 & ELMA 2027 Mandate Guide: Bulk Peppol Lookup & Accounting Migration](https://vimplement-tools.pages.dev/guides/norway-ehf-2027-elma-peppol-lookup-guide/):** Mandatory Jan 1, 2027 Norwegian B2B EHF 3.0 compliance, bulk ELMA/Peppol verification, and self-serve Fiken, Conta, Tripletex & PowerOffice setup ([`vimplement.no/ehf`](https://www.vimplement.no/ehf)).
+### Newest Guides (`#17–#19`)
+- **#19 — [CISA KEV & NIST NVD CVE 2.0 Ransomware Alert Pipeline in Python & n8n (2026)](https://vimplement-tools.pages.dev/guides/cisa-kev-nvd-cve-ransomware-alert-pipeline-python-n8n/):** Joins official CISA KEV with NIST NVD CVE 2.0 CVSS scores, `onlyNew` JSON state dedup, Slack/Teams webhooks, n8n Workflow `#20`, `secops-mcp-server`, and [Actor #22 (`$4/1k`)](https://apify.com/vimplement/cisa-kev-nvd-cve-vulnerabilities-api).
+- **#18 — [ATS Job Board Scraper in Python: Greenhouse, Lever & Ashby Public JSON APIs (2026)](https://vimplement-tools.pages.dev/guides/ats-job-board-scraper-greenhouse-lever-ashby-python/):** Stdlib Python 3 scraper across Greenhouse, Lever & Ashby public APIs with `--keyword` filters, `onlyNew` JSON dedup, CSV export, n8n Workflow `#07`, `ats-jobs-mcp-server`, and [Actor #1 (`$2/1k`, 19 ATS)](https://apify.com/vimplement/career-site-jobs).
+- **#17 — [US Federal Register API Python Tutorial: Executive Orders, EO 12866 Rules & n8n Alerts (2026)](https://vimplement-tools.pages.dev/guides/federal-register-api-python-executive-orders-alerts/):** Zero-dependency Python 3 tracker for Presidential Executive Orders, EO 12866 significant rules, agency slugs, CFR refs & open comment deadlines with `onlyNew` dedup, n8n Workflow `#17`, `govcon-mcp-server`, and [Actor #19 (`$5/1k`)](https://apify.com/vimplement/federal-register-rules-executive-orders-api).
+
+### Full Index (`#1–#16`)
+| # | Guide / Interactive Tool | Category | Stack / Paired Product |
+|---:|---|---|---|
+| 16 | [Norway EHF 3.0 & ELMA 2027 Mandate Guide: Bulk Peppol Lookup & Accounting Migration](https://vimplement-tools.pages.dev/guides/norway-ehf-2027-elma-peppol-lookup-guide/) | B2B & Nordic | Python 3 · Free ELMA + [`790 kr` Kit](https://www.vimplement.no/ehf) |
+| 15 | [AI Search (GEO) & `/llms.txt` Technical Audit Checklist (2026)](https://vimplement-tools.pages.dev/guides/ai-search-geo-llms-txt-audit-checklist-2026/) | RAG & GEO | Python 3 · n8n `#04` · Actor `#8` (`$5/1k`) |
+| 14 | [Monitor Competitor Shopify Prices, Discounts & Stockouts in Python & n8n (2026)](https://vimplement-tools.pages.dev/guides/shopify-competitor-price-stock-monitor-python-n8n/) | E-Commerce | Python 3 · [StoreWatch](https://storewatch-app.pages.dev) · Actor `#4` (`$1/1k`) |
+| 13 | [Connect Claude Code & Cursor to Live Data APIs via MCP](https://vimplement-tools.pages.dev/guides/claude-code-mcp-data-apis/) | RAG & MCP | Streamable HTTP MCP · 5 prompt examples |
+| 12 | [Convert PDFs, DOCX & Websites to Clean LLM Markdown & RAG Chunks](https://vimplement-tools.pages.dev/guides/pdf-to-markdown-rag-pipeline-apify/) | RAG & MCP | Python · n8n · Actors `#2` (`$4/1k`) & `#5` (`$2/1k`) |
+| 11 | [Extract Fresh SEC Form D Startup Funding Rounds & Founder Contacts (`$8/1k`)](https://vimplement-tools.pages.dev/guides/sec-form-d-startup-funding-leads-n8n/) | FinTech | n8n `#10` · cURL · Actor `#12` (`$8/1k`) |
+| 10 | [SEC Form 4 Insider Buying & 13F Hedge Fund Tracker in Python, n8n, or Claude MCP](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/) | FinTech | Python · n8n `#15/#16` · Actors `#17/#18` (`$6/1k`) |
+| 9 | [Automate SAM.gov US Federal Contracts & EU TED Public Tenders Into Slack or HubSpot](https://vimplement-tools.pages.dev/guides/sam-gov-eu-ted-tenders-n8n-alerts/) | GovCon | n8n `#09/#13/#14` · Actors `#11/#15/#16` (`$5/1k`) |
+| 8 | [SAM.gov API Python Tutorial (2026) — Zero-Key Federal Contract Search](https://vimplement-tools.pages.dev/guides/sam-gov-api-python-tutorial/) | GovCon | Python 3.10+ · `govcon-mcp` · Actor `#11` (`$5/1k`) |
+| 7 | [Automate SEC Form 8-K Item 1.05 Cyber Breaches & CISA KEV Ransomware Slack Alerts](https://vimplement-tools.pages.dev/guides/sec-8k-cisa-kev-slack-alerts/) | SecOps | n8n `#19/#20` · Slack & PagerDuty · Actors `#21/#22` |
+| 6 | [SEC Form 8-K Item 1.05 Cybersecurity Breach Alert Webhook (Python + FastAPI + n8n)](https://vimplement-tools.pages.dev/guides/sec-form-8k-item-1-05-cyber-alert-webhook/) | SecOps | Python · FastAPI · `secops-mcp` · Actor `#21` (`$6/1k`) |
+| 5 | [Norway Brreg API Python Tutorial — B2B Lead & CEO Enrichment](https://vimplement-tools.pages.dev/guides/norway-brreg-api-python-lead-enrichment/) | B2B & Nordic | Python 3.10+ · SN2025 NACE · Actor `#7` (`$5/1k`) |
+| 4 | [Kalshi vs Polymarket Arbitrage & Spread Scanner API (Python 3.10+)](https://vimplement-tools.pages.dev/guides/kalshi-polymarket-arbitrage-api-python/) | FinTech | Python 3.10+ · `prediction-markets-mcp` · Actor `#10` (`$4/1k`) |
+| 3 | [OFAC Sanctions & Crypto Wallet KYC Webhook (Python + FastAPI + n8n)](https://vimplement-tools.pages.dev/guides/ofac-sanctions-kyc-webhook/) | SecOps | Python · FastAPI · Free `/api/ofac` · n8n `#22` |
+| 2 | [Free `/llms.txt` & `robots.txt` AI-Search Generator (`llmstxt.org` Spec)](https://vimplement-tools.pages.dev/guides/llms-txt-generator/) | Calculator | Client-side interactive generator |
+| 1 | [Apify vs Firecrawl Pricing Calculator (2026) — PPE vs Monthly SaaS](https://vimplement-tools.pages.dev/guides/apify-vs-firecrawl-pricing-calculator/) | Calculator | Client-side cost & `$299` breakeven calculator |
 
 ---
 
