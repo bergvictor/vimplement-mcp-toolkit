@@ -4,7 +4,7 @@
 [![Technical Guides](https://img.shields.io/badge/Technical_Guides-19_Tutorials_%26_Calculators-0284c7)](https://vimplement-tools.pages.dev/guides/)
 [![Standalone MCP Servers](https://img.shields.io/badge/Zero--Key_MIT_MCP-9_stdio_Servers-16a34a)](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
 [![Apify Store](https://img.shields.io/badge/Apify_Store-22_Live_APIs_%241--%244%2F1k-0066ff)](https://apify.com/vimplement)
-[![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-10%2F10_Active_v1.22.0-6d28d9)](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
+[![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-10%2F10_Active_v1.23.0-6d28d9)](https://registry.modelcontextprotocol.io/v0/servers?search=bergvictor)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/bergvictor/vimplement-mcp-toolkit)
 [![n8n Workflows](https://img.shields.io/badge/n8n-22_MIT_JSON_Templates-ea4b71)](./n8n_workflows)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155)](./LICENSE)
