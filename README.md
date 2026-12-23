@@ -12,6 +12,7 @@
 Production **zero-proxy APIs, Model Context Protocol (MCP) servers, and MIT n8n workflows** built for **Claude Desktop**, **Cursor**, **VS Code**, **Windsurf**, **n8n**, **Make**, **Clay**, and autonomous agents — no monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
 > ### Start Here & Live Products (30 Seconds)
+> - **Zero-Install Remote MCP & x402 Base USDC APIs (Zero Keys):** Connect over Streamable HTTP at [vimplement-tools.pages.dev/api/mcp](https://vimplement-tools.pages.dev/api/mcp) (`12` live tools, free preview) or pay `$0.005–$0.01` per bulk call in Base Mainnet USDC (`eip155:8453`) via [x402 Docs](https://vimplement-tools.pages.dev/x402/) · [Catalog JSON](https://vimplement-tools.pages.dev/api/x402/catalog) · [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402)
 > - **22 Free Live Browser Tools** (zero signup): [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) · [All 19 Technical Guides](https://vimplement-tools.pages.dev/guides/) · [Interactive `llms.txt` & `robots.txt` Generator](https://vimplement-tools.pages.dev/guides/llms-txt-generator/)
 > - **StoreWatch (Shopify Monitor):** [storewatch-app.pages.dev](https://storewatch-app.pages.dev) · [Chrome Extension](https://storewatch-app.pages.dev/chrome-extension/) — live multi-currency Shopify competitor price, discount & stockout monitor (2 stores free) + 1-click tab inspector
 > - **Norway EHF 3.0 & ELMA 2027 Kit (`790 kr`):** [vimplement.no/ehf](https://www.vimplement.no/ehf) — free bulk ELMA/Peppol lookup + self-serve Fiken, Conta, Tripletex & PowerOffice kit for Norway's mandatory B2B EHF 3.0 law effective Jan 1, 2027
@@ -21,18 +22,49 @@ Production **zero-proxy APIs, Model Context Protocol (MCP) servers, and MIT n8n 
 > - **`$299` Done-For-You 48-Hour Setup (`$0` retainer):** [vimplement-tools.pages.dev/dfy-setup/](https://vimplement-tools.pages.dev/dfy-setup/)
 > - *Paid-social or DTC marketer?* Turn existing product photos into 9x16 vertical test ads in 48h at [specads.pages.dev](https://specads.pages.dev).
 
-## Free Local MCP vs Hosted Cloud APIs vs `$299` Turnkey Setup
+## Free Local MCP vs Zero-Install Remote MCP & x402 vs Hosted Cloud vs `$299` Turnkey Setup
 
-Start free locally in Claude or Cursor, then move to hosted cloud or a 48-hour turnkey pipeline the moment you need scheduling, deduplication, bulk exports, or webhook alerts:
+Start free locally in Claude or Cursor, connect zero-install over Streamable HTTP or pay per call in Base Mainnet USDC (`eip155:8453`) with zero API keys, or move to Apify cloud / a 48-hour turnkey pipeline for scheduled cron alerts, deduplication, and bulk exports:
 
-| Capability | Free Local `stdio` MCP (9 MIT Repos) | Hosted Apify Cloud PPE (22 Live Actors) | `$299` Done-For-You 48h Setup |
-|---|---|---|---|
-| **Best For** | Interactive chat lookups in Claude Desktop / Cursor / Claude Code | Recurring cron alerts, bulk CSV/JSON datasets, n8n/Make/Clay & HTTP MCP | Teams wanting production Slack, Teams, PagerDuty, HubSpot, or n8n wired fast |
-| **Pricing** | **`$0`** (MIT open source, zero keys) | **`$1–$4 / 1,000` records** (up to `40%` off on Apify Gold, `$0.00005` start, `$5/mo` free credit, `$0` idle, failed/filtered = `$0`) | **`$299` flat** (`$0` monthly retainer, 48h async delivery, no calls) |
-| **Scheduled Cron + `onlyNew` Dedup** | Manual session only (no state store) | **Built-in Apify Schedules + persistent `onlyNew` KV deduplication** | **Configured, filtered & live-tested end-to-end** |
-| **Scale & Export Format** | Clamped to `1–50` items/call in chat context | **Thousands of rows -> CSV, Excel, JSON, REST sync & webhooks** | **Routed straight into Slack, Discord, PagerDuty, Sheets, CRM, or n8n** |
-| **Rate-Limit & Upstream Handling** | Local IP; DIY retries on NVD/SEC/Shopify `429`/`503` | **Managed retries/backoff, NVD 119-day clamping, XML parsing & KEV joins** | **Includes custom filter tuning + alert routing + handoff docs** |
-| **Start Now** | [Pick a Free `stdio` Server ↓](#9-standalone-zero-key-mit-stdio-mcp-servers-1010-registry-active) | [Browse 22 Actors](https://apify.com/vimplement) · [Generate HTTP MCP Config](https://vimplement-tools.pages.dev/mcp-server/) | [Scope `$299` 48h Setup](https://vimplement-tools.pages.dev/dfy-setup/) |
+| Capability | Free Local `stdio` MCP (9 MIT Repos) | Zero-Install Remote MCP & x402 (12 Live Endpoints) | Hosted Apify Cloud PPE (22 Live Actors) | `$299` Done-For-You 48h Setup |
+|---|---|---|---|---|
+| **Best For** | Interactive chat lookups in Claude Desktop / Cursor / Claude Code | Zero-install Streamable HTTP MCP previews & pay-per-call autonomous agents (no account or API key) | Recurring cron alerts, bulk CSV/JSON datasets, n8n/Make/Clay & full 22-Actor HTTP MCP | Teams wanting production Slack, Teams, PagerDuty, HubSpot, or n8n wired fast |
+| **Pricing** | **`$0`** (MIT open source, zero keys) | **`$0` Remote MCP preview** · **`$0.005–$0.01 / call`** Base Mainnet USDC (`eip155:8453`) via x402 | **`$1–$4 / 1,000` records** (up to `40%` off on Apify Gold, `$0.00005` start, `$5/mo` free credit, `$0` idle, failed/filtered = `$0`) | **`$299` flat** (`$0` monthly retainer, 48h async delivery, no calls) |
+| **Auth & Setup** | Local `uvx` / Python / Docker | **Zero API keys, zero accounts, zero local install** (`PAYMENT-REQUIRED` HTTP 402 header) | Apify personal API token (`console.apify.com`) | **Configured, filtered & live-tested end-to-end** |
+| **Scheduled Cron + `onlyNew` Dedup** | Manual session only (no state store) | Stateless on-demand HTTP JSON (`15–100` items per paid x402 call) | **Built-in Apify Schedules + persistent `onlyNew` KV deduplication** | **Routed straight into Slack, Discord, PagerDuty, Sheets, CRM, or n8n** |
+| **Rate-Limit & Upstream Handling** | Local IP; DIY retries on NVD/SEC/Shopify `429`/`503` | **Edge-hosted parsing & normalization on Cloudflare Pages** | **Managed retries/backoff, NVD 119-day clamping, XML parsing & KEV joins** | **Includes custom filter tuning + alert routing + handoff docs** |
+| **Start Now** | [Pick a Free `stdio` Server ↓](#9-standalone-zero-key-mit-stdio-mcp-servers-1010-registry-active) | [x402 Docs & 12 Endpoints](https://vimplement-tools.pages.dev/x402/) · [Catalog JSON](https://vimplement-tools.pages.dev/api/x402/catalog) | [Browse 22 Actors](https://apify.com/vimplement) · [Generate HTTP MCP Config](https://vimplement-tools.pages.dev/mcp-server/) | [Scope `$299` 48h Setup](https://vimplement-tools.pages.dev/dfy-setup/) |
+
+### Zero-Install Remote MCP & x402 Base USDC Pay-Per-Call
+
+Connect all 12 live hosted tools with zero local install and zero API keys over Streamable HTTP (`https://vimplement-tools.pages.dev/api/mcp`):
+
+```bash
+claude mcp add --transport http vimplement-live https://vimplement-tools.pages.dev/api/mcp
+```
+
+Or add the 1-line Streamable HTTP server entry to Cursor / Claude Desktop (`mcp.json`):
+
+```json
+{"mcpServers": {"vimplement-live": {"url": "https://vimplement-tools.pages.dev/api/mcp"}}}
+```
+
+For expanded bulk payloads (`15–100` items/call) without accounts or API keys, autonomous agents and x402 clients can call all 12 Base Mainnet USDC (`eip155:8453`) endpoints directly (discovery: [vimplement-tools.pages.dev/x402/](https://vimplement-tools.pages.dev/x402/) · [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402) · [`/api/x402/catalog`](https://vimplement-tools.pages.dev/api/x402/catalog)):
+
+| Endpoint (`https://vimplement-tools.pages.dev/...`) | Base USDC Price | Paid Limit | MCP Tool Name |
+|---|---:|---:|---|
+| [`/api/x402/cve-kev`](https://vimplement-tools.pages.dev/api/x402/cve-kev) | `$0.005` | 100 | `cisa_kev_ransomware` |
+| [`/api/x402/ofac`](https://vimplement-tools.pages.dev/api/x402/ofac) | `$0.005` | 100 | `ofac_sanctions_screen` |
+| [`/api/x402/sec-insider`](https://vimplement-tools.pages.dev/api/x402/sec-insider) | `$0.01` | 75 | `sec_form4_insiders` |
+| [`/api/x402/sec-8k`](https://vimplement-tools.pages.dev/api/x402/sec-8k) | `$0.01` | 75 | `sec_form8k_events` |
+| [`/api/x402/sec-13f`](https://vimplement-tools.pages.dev/api/x402/sec-13f) | `$0.01` | 100 | `sec_form13f_holdings` |
+| [`/api/x402/sec-form-d`](https://vimplement-tools.pages.dev/api/x402/sec-form-d) | `$0.01` | 15 | `sec_formd_startups` |
+| [`/api/x402/sam`](https://vimplement-tools.pages.dev/api/x402/sam) | `$0.01` | 20 | `sam_gov_contracts` |
+| [`/api/x402/ted`](https://vimplement-tools.pages.dev/api/x402/ted) | `$0.01` | 50 | `eu_ted_tenders` |
+| [`/api/x402/brreg`](https://vimplement-tools.pages.dev/api/x402/brreg) | `$0.005` | 20 | `norway_brreg_companies` |
+| [`/api/x402/jobs`](https://vimplement-tools.pages.dev/api/x402/jobs) | `$0.005` | 100 | `ats_career_jobs` |
+| [`/api/x402/shopify`](https://vimplement-tools.pages.dev/api/x402/shopify) | `$0.01` | 100 | `shopify_store_catalog` |
+| [`/api/x402/markets`](https://vimplement-tools.pages.dev/api/x402/markets) | `$0.005` | 60 | `prediction_markets_odds` |
 
 ## 9 Standalone Zero-Key MIT `stdio` MCP Servers (10/10 Registry Active)
 
