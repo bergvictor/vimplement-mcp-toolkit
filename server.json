@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bergvictor/vimplement-mcp-toolkit",
   "title": "vimplement Zero-Proxy Data & GovCon MCP Toolkit",
-  "description": "Zero-auth Remote MCP (12 tools) + 22 Apify APIs ($1-$4/1k): CISA KEV, SEC, FDA, SAM.gov, Shopify",
-  "version": "1.23.0",
+  "description": "Zero-auth Remote MCP (15 tools) + x402 Base USDC + 22 Apify APIs: SEC, CISA KEV, FDA, SAM.gov",
+  "version": "1.24.0",
   "websiteUrl": "https://vimplement-tools.pages.dev",
   "repository": {
     "url": "https://github.com/bergvictor/vimplement-mcp-toolkit",
@@ -14,27 +14,6 @@
     {
       "type": "streamable-http",
       "url": "https://vimplement-tools.pages.dev/api/mcp"
-    },
-    {
-      "type": "streamable-http",
-      "url": "https://mcp.apify.com/?actors=vimplement/cisa-kev-nvd-cve-vulnerabilities-api,vimplement/sec-form-8k-material-events-api,vimplement/openfda-drug-shortages-ndc-approvals-api,vimplement/federal-register-rules-executive-orders-api,vimplement/sec-form-13f-hedge-fund-holdings-api,vimplement/sec-form-4-insider-trading-api,vimplement/usaspending-federal-contract-awards-api,vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Apify API token in Bearer format",
-          "isRequired": true,
-          "isSecret": true,
-          "value": "Bearer {apify_token}",
-          "variables": {
-            "apify_token": {
-              "description": "Your Apify personal API token from console.apify.com",
-              "format": "string",
-              "isRequired": true,
-              "isSecret": true
-            }
-          }
-        }
-      ]
     }
   ],
   "_meta": {
@@ -45,9 +24,13 @@
       "liveDemosUrl": "https://vimplement-tools.pages.dev",
       "mcpConfigUrl": "https://vimplement-tools.pages.dev/mcp-server/",
       "x402Url": "https://vimplement-tools.pages.dev/x402/",
+      "openApiUrl": "https://vimplement-tools.pages.dev/api/x402/openapi.json",
       "n8nTemplatesUrl": "https://vimplement-tools.pages.dev/n8n-templates/",
       "storeUrl": "https://apify.com/vimplement",
-      "pricingModel": "Free zero-auth Remote MCP preview + x402 Base USDC ($0.005-$0.01/call) + Apify PPE ($1-$4/1k, up to 40% Gold discount)",
+      "apifyMcpUrl": "https://mcp.apify.com",
+      "pricingModel": "Free zero-auth Remote MCP (15 tools) + x402 Base USDC ($0.005-$0.01/call) + Apify PPE ($1-$4/1k, up to 40% Gold discount)",
+      "remoteMcpTools": 15,
+      "x402Endpoints": 15,
       "n8nWorkflowTemplates": 22,
       "freeBrowserTools": 22,
       "actors": [
