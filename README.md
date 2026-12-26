@@ -11,6 +11,18 @@
 
 Production **zero-proxy APIs, Model Context Protocol (MCP) servers, and MIT n8n workflows** built for **Claude Desktop**, **Cursor**, **VS Code**, **Windsurf**, **n8n**, **Make**, **Clay**, and autonomous agents — no monthly SaaS seats, no headless browser RAM burn, and failed domains/pages are never charged.
 
+## Instant Hosted Cloud Access (Zero Local Setup)
+
+Skip local installs — connect immediately over Streamable HTTP, pay per call in Base Mainnet USDC (`eip155:8453`) with zero API keys, or run bulk scheduled pipelines with Card/PayPal:
+
+| Access Mode | Pricing & Billing | Direct Live Endpoints |
+| --- | --- | --- |
+| **Free Preview Remote MCP** | **`$0`** (zero auth, zero install) | [`vimplement-tools.pages.dev/api/mcp`](https://vimplement-tools.pages.dev/api/mcp) — `15` zero-auth tools + `x402_bulk_data_query` |
+| **Pure Pay-Per-Call x402 MCP / REST** | **`$0.005–$0.01 / call`** (Base USDC, no API key) | [`vimplement-tools.pages.dev/api/x402/mcp`](https://vimplement-tools.pages.dev/api/x402/mcp) · [`vimplement-tools.pages.dev/x402/`](https://vimplement-tools.pages.dev/x402/) — **25 PaidByBots-verified** Base USDC endpoints |
+| **Managed Bulk API on Apify Store** | **`$1–$4 / 1k`** (`$5/mo` free credit, Card/PayPal live) | [`apify.com/vimplement`](https://apify.com/vimplement) — all 22 live PPE Actors (`onlyNew` dedup, cron schedules, CSV/JSON & n8n) |
+
+**Norway B2B EHF 3.0 & ELMA 2027 Compliance:** Run free bulk ELMA/Peppol lookups or grab the self-serve **`790 kr`** compliance kit (live checkout) at **[vimplement.no/ehf](https://www.vimplement.no/ehf)**.
+
 > ### Start Here & Live Products (30 Seconds)
 > - **Zero-Install Remote MCP & x402 Base USDC APIs (Zero Keys):** Connect over Streamable HTTP at [vimplement-tools.pages.dev/api/mcp](https://vimplement-tools.pages.dev/api/mcp) (`15` live tools, free preview) or pay `$0.005–$0.01` per bulk call in Base Mainnet USDC (`eip155:8453`) via [x402 Docs](https://vimplement-tools.pages.dev/x402/) · [OpenAPI 3.0.3 Spec](https://vimplement-tools.pages.dev/api/x402/openapi.json) · [Catalog JSON](https://vimplement-tools.pages.dev/api/x402/catalog) · [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402)
 > - **22 Free Live Browser Tools** (zero signup): [vimplement-tools.pages.dev](https://vimplement-tools.pages.dev) · [All 22 Technical Guides](https://vimplement-tools.pages.dev/guides/) · [Interactive `llms.txt` & `robots.txt` Generator](https://vimplement-tools.pages.dev/guides/llms-txt-generator/)
