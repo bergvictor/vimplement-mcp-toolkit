@@ -61,6 +61,8 @@ Or add the 1-line Streamable HTTP server entry to Cursor / Claude Desktop (`mcp.
 {"mcpServers": {"vimplement-live": {"url": "https://vimplement-tools.pages.dev/api/mcp"}}}
 ```
 
+**Using with DeepSeek Harness (DSH):** Add `https://vimplement-tools.pages.dev/api/mcp` as a remote MCP server (transport: `streamable-http`, authentication: none) in your DeepSeek Harness MCP configuration to expose all 15 read-only public-data tools (`cisa_kev_ransomware`, `ofac_sanctions_screen`, `sec_form8k_events`, `sam_gov_contracts`, etc.) plus the optional x402 Base USDC bulk endpoint (`x402_bulk_data_query`). No API keys or local install required.
+
 For expanded bulk payloads (`15–100` items/call) without accounts or API keys, autonomous agents and x402 clients can call all 15 Base Mainnet USDC (`eip155:8453`) endpoints directly (discovery: [vimplement-tools.pages.dev/x402/](https://vimplement-tools.pages.dev/x402/) · [OpenAPI 3.0.3](https://vimplement-tools.pages.dev/api/x402/openapi.json) · [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402) · [`/api/x402/catalog`](https://vimplement-tools.pages.dev/api/x402/catalog)):
 
 | Endpoint (`https://vimplement-tools.pages.dev/...`) | Base USDC Price | Paid Limit | MCP Tool Name |
