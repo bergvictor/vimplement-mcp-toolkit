@@ -18,7 +18,7 @@ Skip local installs — connect immediately over Streamable HTTP, pay per call i
 | Access Mode | Pricing & Billing | Direct Live Endpoints |
 | --- | --- | --- |
 | **Free Preview Remote MCP** | **`$0`** (zero auth, zero install) | [`vimplement-tools.pages.dev/api/mcp`](https://vimplement-tools.pages.dev/api/mcp) — `15` zero-auth tools + `x402_bulk_data_query` |
-| **Pure Pay-Per-Call x402 MCP / REST** | **`$0.005–$0.01 / call`** (Base USDC, no API key) | [`vimplement-tools.pages.dev/api/x402/mcp`](https://vimplement-tools.pages.dev/api/x402/mcp) · [`vimplement-tools.pages.dev/x402/`](https://vimplement-tools.pages.dev/x402/) — **25 PaidByBots-verified** Base USDC endpoints |
+| **Pure Pay-Per-Call x402 MCP / REST** | **`$0.005–$0.01 / call`** (Base USDC, no API key) | [`vimplement-tools.pages.dev/api/x402/mcp`](https://vimplement-tools.pages.dev/api/x402/mcp) · [`vimplement-tools.pages.dev/x402/`](https://vimplement-tools.pages.dev/x402/) — **26/26 PaidByBots-verified** Base USDC endpoints (including verified `POST /api/x402/mcp`) |
 | **Managed Bulk API on Apify Store** | **`$1–$4 / 1k`** (`$5/mo` free credit, Card/PayPal live) | [`apify.com/vimplement`](https://apify.com/vimplement) — all 22 live PPE Actors (`onlyNew` dedup, cron schedules, CSV/JSON & n8n) |
 
 **Norway B2B EHF 3.0 & ELMA 2027 Compliance:** Run free bulk ELMA/Peppol lookups or grab the self-serve **`790 kr`** compliance kit (live checkout) at **[vimplement.no/ehf](https://www.vimplement.no/ehf)**.

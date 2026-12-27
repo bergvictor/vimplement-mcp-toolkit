@@ -1,0 +1,32 @@
+{
+  "name": "vimplement-tools",
+  "displayName": "vimplement Tools — Zero-Auth Remote MCP",
+  "version": "1.0.0",
+  "description": "Zero-auth Streamable HTTP MCP server and skill for querying 15 live official public datasets: SEC EDGAR (Form 4, 8-K, 13F, Form D), CISA KEV & NIST NVD CVEs, US Treasury OFAC SDN sanctions, SAM.gov, EU TED tenders, US Federal Register, OpenFDA drug shortages and 510(k)/recalls, Norway Brreg companies, public ATS job boards, Shopify storefronts, and Kalshi/Polymarket odds. Read-only, no API key, no hooks, no local scripts.",
+  "author": {
+    "name": "Victor Berg",
+    "url": "https://github.com/bergvictor"
+  },
+  "homepage": "https://vimplement-tools.pages.dev/mcp-server/",
+  "repository": "https://github.com/bergvictor/vimplement-mcp-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "sec-edgar",
+    "cisa-kev",
+    "ofac",
+    "govcon",
+    "openfda",
+    "public-data",
+    "x402"
+  ],
+  "documentationUrl": "https://vimplement-tools.pages.dev/mcp-server/",
+  "supportUrl": "https://github.com/bergvictor/vimplement-mcp-toolkit/issues",
+  "privacyPolicyUrl": "https://vimplement-tools.pages.dev/privacy/",
+  "mcpServers": {
+    "vimplement-tools": {
+      "type": "http",
+      "url": "https://vimplement-tools.pages.dev/api/mcp"
+    }
+  }
+}
